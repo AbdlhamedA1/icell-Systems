@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>iCell | Reviews Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--text:#1b2433;--muted:#6b7688;--border:#e2e7ef;--primary:#f59e0b;--primary-d:#d98600;--ok:#16a34a;--bad:#dc2626;--shadow:0 4px 18px rgba(20,30,60,.07)}
+[data-theme=dark]{--bg:#0f1520;--card:#182131;--text:#e8edf6;--muted:#97a3b8;--border:#263249;--shadow:0 4px 18px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+button{font-family:inherit;cursor:pointer}
+.hidden{display:none!important}
+.bar{display:flex;align-items:center;gap:10px;padding:14px 20px;background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5}
+.bar h1{font-size:1.1rem;margin:0;flex:1}
+.iconbtn{border:1px solid var(--border);background:transparent;color:var(--text);border-radius:10px;padding:8px 12px;font-size:.9rem}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+.login{max-width:380px;margin:12vh auto;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px;box-shadow:var(--shadow)}
+.login h2{margin:0 0 4px}
+.login p{margin:0 0 18px;color:var(--muted);font-size:.9rem}
+label{display:block;font-weight:600;font-size:.85rem;margin:12px 0 5px}
+input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit}
+input:focus{outline:2px solid var(--primary);border-color:transparent}
+.primary{width:100%;margin-top:18px;padding:12px;border:0;border-radius:10px;background:var(--primary);color:#1a1200;font-weight:700;font-size:1rem}
+.primary:hover{background:var(--primary-d)}
+.err{color:var(--bad);font-size:.88rem;margin-top:12px;min-height:1.2em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:8px 16px;font-weight:600}
+.tab.active{background:var(--primary);border-color:var(--primary);color:#1a1200}
+.tab .n{display:inline-block;min-width:22px;padding:0 6px;margin-inline-start:6px;border-radius:999px;background:rgba(0,0,0,.12);font-size:.8rem;text-align:center}
+.list{display:grid;gap:12px}
+.item{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stars{color:var(--primary);letter-spacing:1px}
+.name{font-weight:700}
+.meta{color:var(--muted);font-size:.82rem}
+.tag{font-size:.78rem;padding:2px 10px;border-radius:999px;background:rgba(245,158,11,.15);color:var(--primary-d);font-weight:600}
+[data-theme=dark] .tag{color:var(--primary)}
+.pill{font-size:.75rem;padding:2px 10px;border-radius:999px;font-weight:700}
+.pill.pending{background:#fef3c7;color:#92400e}.pill.approved{background:#dcfce7;color:#166534}.pill.rejected{background:#fee2e2;color:#991b1b}
+.comment{margin:10px 0 12px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.comment.none{color:var(--muted);font-style:italic}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.act{border:0;border-radius:10px;padding:9px 16px;font-weight:700;font-size:.9rem;color:#fff}
+.act.ok{background:var(--ok)}.act.rej{background:#6b7688}.act.del{background:var(--bad)}.act.undo{background:transparent;color:var(--text);border:1px solid var(--border)}
+.act:disabled{opacity:.5;cursor:wait}
+.empty{text-align:center;color:var(--muted);padding:50px 0}
+.toast{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:#111827;color:#fff;padding:10px 18px;border-radius:10px;font-size:.9rem;opacity:0;transition:.25s;pointer-events:none}
+.toast.show{opacity:1}
+.confirm{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:10;padding:16px}
+.confirm .box{background:var(--card);border-radius:16px;padding:22px;max-width:360px;width:100%}
+.confirm .row{display:flex;gap:8px;margin-top:16px}
+.confirm .row button{flex:1}
+@media(max-width:560px){.actions .act{flex:1}}
+</style>
+</head>
+<body>
+<div id="loginView" class="login hidden">
+  <h2 data-t="login_title">دخول الداشبورد</h2>
+  <p data-t="login_sub">إدارة آراء العملاء</p>
+  <form id="loginForm">
+    <label for="u" data-t="user">اسم المستخدم</label>
+    <input id="u" autocomplete="username" required />
+    <label for="p" data-t="pass">كلمة المرور</label>
+    <input id="p" type="password" autocomplete="current-password" required />
+    <button class="primary" type="submit" data-t="login_btn">دخول</button>
+    <div class="err" id="loginErr"></div>
+  </form>
+</div>
+
+<div id="appView" class="hidden">
+  <div class="bar">
+    <h1><i class="fa-solid fa-star" style="color:var(--primary)"></i> <span data-t="title">آراء العملاء</span></h1>
+    <button class="iconbtn" id="langBtn">EN</button>
+    <button class="iconbtn" id="themeBtn" aria-label="theme"><i class="fa-solid fa-moon"></i></button>
+    <button class="iconbtn" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i></button>
+  </div>
+  <div class="wrap">
+    <div class="tabs" id="tabs"></div>
+    <div class="list" id="list"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+  var TR = {
+    ar: { login_title:'دخول الداشبورد', login_sub:'إدارة آراء العملاء', user:'اسم المستخدم', pass:'كلمة المرور', login_btn:'دخول',
+      title:'آراء العملاء', pending:'قيد المراجعة', approved:'منشورة', rejected:'مرفوضة',
+      approve:'موافقة ونشر', reject:'رفض', del:'حذف نهائي', unpublish:'إلغاء النشر', restore:'إرجاع للمراجعة',
+      empty:'لا توجد آراء هنا', anon:'بدون اسم', nocomment:'تقييم بالنجوم بدون تعليق',
+      bad_login:'بيانات الدخول غير صحيحة', rate:'محاولات كثيرة، حاول بعد قليل', fail:'حدث خطأ، حاول مرة أخرى',
+      done_ok:'تم النشر على صفحة الآراء', done_rej:'تم الرفض', done_del:'تم الحذف', done_back:'تم الإرجاع للمراجعة',
+      confirm_del:'حذف هذا الرأي نهائياً؟ لا يمكن التراجع.', yes:'نعم، احذف', cancel:'إلغاء',
+      svc:{installation:'تركيب محطات',maintenance:'صيانة محطات',consultation:'استشارات فنية',supply:'توريد معدات',training:'برنامج تدريبي',other:'أخرى'} },
+    en: { login_title:'Dashboard login', login_sub:'Customer reviews management', user:'Username', pass:'Password', login_btn:'Sign in',
+      title:'Customer Reviews', pending:'Pending', approved:'Published', rejected:'Rejected',
+      approve:'Approve & publish', reject:'Reject', del:'Delete forever', unpublish:'Unpublish', restore:'Move back to pending',
+      empty:'No reviews here', anon:'No name', nocomment:'Star rating, no written comment',
+      bad_login:'Wrong username or password', rate:'Too many attempts, try again shortly', fail:'Something went wrong, try again',
+      done_ok:'Published on the reviews page', done_rej:'Rejected', done_del:'Deleted', done_back:'Moved back to pending',
+      confirm_del:'Delete this review permanently? This cannot be undone.', yes:'Yes, delete', cancel:'Cancel',
+      svc:{installation:'Installation',maintenance:'Maintenance',consultation:'Consultation',supply:'Equipment supply',training:'Training',other:'Other'} }
+  };
+  var lang = localStorage.getItem('icell_admin_lang') || 'ar';
+  var theme = localStorage.getItem('icell_theme') || 'light';
+  var status = 'pending', counts = { pending: 0, approved: 0, rejected: 0 }, reviews = [];
+  function $(id) { return document.getElementById(id); }
+  function t(k) { return TR[lang][k]; }
+
+  function applyChrome() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.setAttribute('data-theme', theme);
+    $('langBtn').textContent = lang === 'ar' ? 'EN' : 'عربي';
+    $('themeBtn').innerHTML = '<i class="fa-solid ' + (theme === 'dark' ? 'fa-sun' : 'fa-moon') + '"></i>';
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t(el.getAttribute('data-t')); });
+  }
+
+  function toast(msg) {
+    var el = $('toast'); el.textContent = msg; el.classList.add('show');
+    clearTimeout(toast.h); toast.h = setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+
+  function api(method, url, body) {
+    return fetch(url, { method: method, credentials: 'same-origin', headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { status: r.status, data: d }; }); });
+  }
+
+  function showLogin() { $('appView').classList.add('hidden'); $('loginView').classList.remove('hidden'); }
+  function showApp() { $('loginView').classList.add('hidden'); $('appView').classList.remove('hidden'); }
+
+  function load() {
+    return api('GET', '/api/admin/reviews?status=' + status).then(function (r) {
+      if (r.status === 401) { showLogin(); return; }
+      if (r.status !== 200) { toast(t('fail')); return; }
+      showApp();
+      reviews = r.data.reviews; counts = r.data.counts;
+      render();
+    });
+  }
+
+  function renderTabs() {
+    var box = $('tabs'); box.innerHTML = '';
+    ['pending', 'approved', 'rejected'].forEach(function (s) {
+      var b = document.createElement('button');
+      b.className = 'tab' + (s === status ? ' active' : '');
+      b.appendChild(document.createTextNode(t(s)));
+      var n = document.createElement('span'); n.className = 'n'; n.textContent = counts[s] || 0;
+      b.appendChild(n);
+      b.onclick = function () { status = s; load(); };
+      box.appendChild(b);
+    });
+  }
+
+  function fmt(iso) {
+    try { return new Date(iso).toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return ''; }
+  }
+
+  function btn(cls, label, fn) {
+    var b = document.createElement('button'); b.className = 'act ' + cls; b.textContent = label;
+    b.onclick = function () { b.disabled = true; fn(function () { b.disabled = false; }); };
+    return b;
+  }
+
+  function setStatus(id, s, msg) {
+    return function (done) {
+      api('PATCH', '/api/admin/reviews/' + encodeURIComponent(id), { status: s }).then(function (r) {
+        done(); if (r.status === 200) { toast(msg); load(); } else if (r.status === 401) showLogin(); else toast(t('fail'));
+      });
+    };
+  }
+
+  function confirmDelete(id) {
+    return function (done) {
+      var o = document.createElement('div'); o.className = 'confirm';
+      var box = document.createElement('div'); box.className = 'box';
+      var p = document.createElement('div'); p.textContent = t('confirm_del'); p.style.fontWeight = '600';
+      var row = document.createElement('div'); row.className = 'row';
+      var yes = btn('del', t('yes'), function () {
+        api('DELETE', '/api/admin/reviews/' + encodeURIComponent(id)).then(function (r) {
+          document.body.removeChild(o); done();
+          if (r.status === 200) { toast(t('done_del')); load(); } else if (r.status === 401) showLogin(); else toast(t('fail'));
+        });
+      });
+      var no = btn('undo', t('cancel'), function () { document.body.removeChild(o); done(); });
+      row.appendChild(yes); row.appendChild(no); box.appendChild(p); box.appendChild(row); o.appendChild(box);
+      document.body.appendChild(o);
+    };
+  }
+
+  function render() {
+    renderTabs();
+    var list = $('list'); list.innerHTML = '';
+    if (!reviews.length) { var e = document.createElement('div'); e.className = 'empty'; e.textContent = t('empty'); list.appendChild(e); return; }
+    reviews.forEach(function (r) {
+      var item = document.createElement('div'); item.className = 'item';
+      var top = document.createElement('div'); top.className = 'top';
+      var name = document.createElement('span'); name.className = 'name'; name.textContent = r.name || t('anon');
+      var stars = document.createElement('span'); stars.className = 'stars'; stars.textContent = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
+      var tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = t('svc')[r.service] || r.service;
+      var pill = document.createElement('span'); pill.className = 'pill ' + r.status; pill.textContent = t(r.status);
+      var meta = document.createElement('span'); meta.className = 'meta'; meta.textContent = fmt(r.createdAt);
+      top.appendChild(name); top.appendChild(stars); top.appendChild(tag); top.appendChild(pill); top.appendChild(meta);
+      var c = document.createElement('div'); c.className = 'comment' + (r.comment ? '' : ' none'); c.textContent = r.comment || t('nocomment');
+      var acts = document.createElement('div'); acts.className = 'actions';
+      if (r.status === 'pending') {
+        acts.appendChild(btn('ok', t('approve'), setStatus(r.id, 'approved', t('done_ok'))));
+        acts.appendChild(btn('rej', t('reject'), setStatus(r.id, 'rejected', t('done_rej'))));
+      } else if (r.status === 'approved') {
+        acts.appendChild(btn('undo', t('unpublish'), setStatus(r.id, 'rejected', t('done_rej'))));
+      } else {
+        acts.appendChild(btn('ok', t('approve'), setStatus(r.id, 'approved', t('done_ok'))));
+      }
+      acts.appendChild(btn('del', t('del'), confirmDelete(r.id)));
+      item.appendChild(top); item.appendChild(c); item.appendChild(acts);
+      list.appendChild(item);
+    });
+  }
+
+  $('loginForm').addEventListener('submit', function (ev) {
+    ev.preventDefault(); $('loginErr').textContent = '';
+    api('POST', '/api/admin/login', { user: $('u').value, password: $('p').value }).then(function (r) {
+      if (r.status === 200) { $('p').value = ''; status = 'pending'; load(); }
+      else if (r.status === 429) $('loginErr').textContent = t('rate');
+      else if (r.status === 401) $('loginErr').textContent = t('bad_login');
+      else $('loginErr').textContent = t('fail');
+    });
+  });
+  $('logoutBtn').onclick = function () { api('POST', '/api/admin/logout').then(showLogin); };
+  $('langBtn').onclick = function () { lang = lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('icell_admin_lang', lang); applyChrome(); if (!$('appView').classList.contains('hidden')) render(); };
+  $('themeBtn').onclick = function () { theme = theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('icell_theme', theme); applyChrome(); };
+
+  applyChrome();
+  load();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Customer reviews for iCell Systems, solar energy installation and maintenance in Egypt." />
+    <title>Customer Reviews | iCell Systems</title>
+
+    <script>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem("icell_theme");
+          var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", savedTheme ? savedTheme : dark ? "dark" : "light");
+          var lang = localStorage.getItem("icell_lang") || "en";
+          document.documentElement.setAttribute("lang", lang);
+          document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="./CSS/bootstrap.min.css" />
+    <link rel="stylesheet" href="./CSS/style.css" />
+    <link rel="stylesheet" href="./CSS/reviews.css" />
+  </head>
+  <body>
+    <header class="main-nav sticky-top">
+      <nav class="navbar navbar-light bg-white py-2 shadow-sm">
+        <div class="container-fluid px-lg-5 d-flex align-items-center gap-2">
+          <a class="navbar-brand d-flex align-items-center" href="./index.html">
+            <img src="./IMG/logo-2.jpeg" alt="iCell Systems Logo" class="logo" />
+          </a>
+          <div class="d-flex align-items-center gap-2 ms-auto">
+            <a href="./index.html" class="btn btn-primary-custom btn-sm px-3">
+              <i class="fa-solid fa-house me-2"></i><span data-i18n="back_home">Back to Home</span>
+            </a>
+            <button type="button" class="theme-toggle-btn" id="langToggleBtn" aria-label="Toggle Language" title="العربية / English">
+              <i class="fa-solid fa-globe"></i>
+              <span class="lang-label">العربية</span>
+            </button>
+            <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Dark/Light Mode" title="Theme">
+              <i class="fa-solid fa-moon"></i>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="testimonials-section py-5" id="reviews">
+        <div class="container py-lg-4">
+          <div class="text-center max-w-700 mx-auto mb-5">
+            <span class="section-badge" data-i18n="rv_badge">Customer Reviews</span>
+            <h1 class="section-title" data-i18n="rv_title">What Our Clients Say</h1>
+            <p class="section-subtitle" data-i18n="rv_subtitle">Genuine reviews from clients of iCell Systems. Every review is checked by our team before it is published.</p>
+            <div id="reviewsSummary" class="reviews-summary d-none"></div>
+          </div>
+          <div class="row justify-content-center" id="reviewsList"></div>
+        </div>
+      </section>
+
+      <section class="feedback-section py-5" id="write-review">
+        <div class="container py-lg-4">
+          <div class="text-center max-w-700 mx-auto mb-5">
+            <span class="section-badge" data-i18n="rv_form_badge">Share Your Experience</span>
+            <h2 class="section-title" data-i18n="rv_form_title">Write a Review</h2>
+            <p class="section-subtitle" data-i18n="rv_form_subtitle">Your review is sent to our team first and appears on this page once it has been approved.</p>
+          </div>
+          <div class="row justify-content-center">
+            <div class="col-lg-8 col-xl-7">
+              <div class="feedback-card p-4 p-md-5 rounded-4 shadow-sm">
+                <form id="reviewForm" novalidate>
+                  <div class="hp-field" aria-hidden="true">
+                    <label for="rvWebsite">Website</label>
+                    <input type="text" id="rvWebsite" name="website" tabindex="-1" autocomplete="off" />
+                  </div>
+                  <div class="row g-4">
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold" for="rvName" data-i18n="rv_name_lbl">Your Name</label>
+                      <div class="input-group">
+                        <span class="input-group-text"><i class="fa-solid fa-user"></i></span>
+                        <input type="text" class="form-control" id="rvName" maxlength="60" data-i18n-placeholder="rv_name_ph" placeholder="Enter your name" />
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold" for="rvService" data-i18n="rv_service_lbl">Service Type *</label>
+                      <div class="input-group">
+                        <span class="input-group-text"><i class="fa-solid fa-solar-panel"></i></span>
+                        <select class="form-select" id="rvService" required>
+                          <option value="" disabled selected data-i18n="svc_default">Select Service Type</option>
+                          <option value="installation" data-i18n="svc_installation">Solar Station Installation</option>
+                          <option value="maintenance" data-i18n="svc_maintenance">Solar Station Maintenance</option>
+                          <option value="consultation" data-i18n="svc_consultation">Technical Consultation</option>
+                          <option value="supply" data-i18n="svc_supply">Equipment Supply</option>
+                          <option value="training" data-i18n="svc_training">Training Program</option>
+                          <option value="other" data-i18n="svc_other">Other</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-12">
+                      <div class="rating-group-box p-3 rounded-3" id="rvRatingBox">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                          <label class="form-label fw-semibold mb-0" data-i18n="rv_rating_lbl">Your Rating *</label>
+                          <span class="rating-value-badge badge bg-warning text-dark fw-bold" id="rvBadge">0/5</span>
+                        </div>
+                        <div class="star-rating-control d-flex gap-1" id="rvStars">
+                          <button type="button" class="star-btn" data-star="1" aria-label="1 star"><i class="fa-regular fa-star"></i></button>
+                          <button type="button" class="star-btn" data-star="2" aria-label="2 stars"><i class="fa-regular fa-star"></i></button>
+                          <button type="button" class="star-btn" data-star="3" aria-label="3 stars"><i class="fa-regular fa-star"></i></button>
+                          <button type="button" class="star-btn" data-star="4" aria-label="4 stars"><i class="fa-regular fa-star"></i></button>
+                          <button type="button" class="star-btn" data-star="5" aria-label="5 stars"><i class="fa-regular fa-star"></i></button>
+                        </div>
+                        <input type="hidden" id="rvRating" value="" />
+                      </div>
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label fw-semibold" for="rvComment" data-i18n="rv_comment_lbl">Your Review</label>
+                      <textarea class="form-control" id="rvComment" rows="4" maxlength="1000" data-i18n-placeholder="rv_comment_ph" placeholder="Tell us about your experience with our work..."></textarea>
+                    </div>
+                    <div class="col-12">
+                      <button type="submit" class="btn btn-primary-custom w-100 py-3" id="rvSubmit">
+                        <i class="fa-solid fa-paper-plane me-2"></i><span data-i18n="rv_submit">Submit Review</span>
+                      </button>
+                    </div>
+                  </div>
+                </form>
+                <div class="form-feedback-alert mt-4 d-none" id="rvAlert" role="status"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-section">
+      <div class="container pt-4 pb-4">
+        <div class="footer-bottom text-center text-muted small d-flex justify-content-between flex-wrap gap-2">
+          <p class="mb-0">&copy; <span id="currentYear">2026</span> <span data-i18n="footer_copy">iCell Systems. All Rights Reserved.</span></p>
+          <a href="./index.html" data-i18n="back_home">Back to Home</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./Java Script/reviews.js"></script>
+  </body>
+</html>

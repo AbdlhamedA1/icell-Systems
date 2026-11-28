@@ -1,0 +1,15 @@
+{
+  "name": "icell-systems",
+  "version": "1.1.0",
+  "private": true,
+  "description": "iCell Systems website with moderated customer reviews (Vercel serverless + MongoDB Atlas)",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "dev": "REVIEWS_STORE=memory SEED_REVIEWS=1 COOKIE_SECRET=local-dev-secret-change-me-0123456789 ADMIN_USER=admin ADMIN_PASSWORD=admin12345 node scripts/dev.js",
+    "hash-password": "node scripts/hash-password.js",
+    "export": "node scripts/export-reviews.js"
+  },
+  "dependencies": {
+    "mongodb": "^6.10.0"
+  }
+}
