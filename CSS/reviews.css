@@ -1,5 +1,5 @@
 /* Reviews page only. The landing page does not load this file. */
-.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.hp-field { position: absolute; top: 0; inset-inline-start: 0; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none; }
 .reviews-summary { display: inline-flex; align-items: center; gap: 10px; margin-top: 8px; padding: 8px 18px; border-radius: 999px; background: var(--bg-card); border: 1px solid var(--border-color); box-shadow: var(--card-shadow); }
 .reviews-summary .testimonial-stars { font-size: 1.1rem; }
 .reviews-loading, .reviews-empty { text-align: center; color: var(--text-muted, #6c757d); padding: 32px 0; }

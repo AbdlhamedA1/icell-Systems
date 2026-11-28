@@ -276,6 +276,9 @@ document.addEventListener('DOMContentLoaded', () => {
             feedback_comments_ph: 'Share your thoughts, suggestions, or areas of improvement...',
             feedback_submit_btn: 'Submit Feedback via WhatsApp',
             feedback_notice_text: 'Clicking will open WhatsApp with your formatted feedback ready to send to our official team.',
+            feedback_cta_title: 'Tell Us How We Did',
+            feedback_cta_desc: 'Rate our work and share your experience on our reviews page. Your review is checked by our team and then published.',
+            feedback_cta_btn: 'Write a Review',
             feedback_val_error: 'Please select the service type and provide ratings for all 4 criteria.',
             feedback_opening_wa_title: 'Opening WhatsApp...',
             feedback_opening_wa_desc: 'Your feedback has been prepared for WhatsApp. Please press the Send button in WhatsApp to submit it to our team.'
@@ -545,6 +548,9 @@ document.addEventListener('DOMContentLoaded', () => {
             feedback_comments_ph: 'شاركنا أي ملاحظات أو مقترحات لتطوير خدماتنا...',
             feedback_submit_btn: 'إرسال التقييم عبر واتساب',
             feedback_notice_text: 'عند الضغط سيتم فتح محادثة واتساب الرسمية مع رسالة منسقة بتقييمك لتأكيد إرسالها يدوياً.',
+            feedback_cta_title: 'شاركنا تقييمك لعملنا',
+            feedback_cta_desc: 'قيّم عملنا وشاركنا تجربتك في صفحة الآراء. يراجع فريقنا رأيك ثم ينشره.',
+            feedback_cta_btn: 'اكتب رأيك',
             feedback_val_error: 'يرجى اختيار نوع الخدمة وتحديد التقييم بالنجوم لجميع المعايير الأربعة المطلوبة.',
             feedback_opening_wa_title: 'جاري فتح تطبيق واتساب...',
             feedback_opening_wa_desc: 'تم تجهيز رسالة التقييم بنجاح. سيتم توجيهك إلى واتساب، يرجى الضغط على زر الإرسال داخل التطبيق لإرسال التقييم.'
