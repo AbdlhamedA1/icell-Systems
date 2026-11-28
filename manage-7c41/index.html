@@ -200,13 +200,13 @@ input:focus{outline:2px solid var(--primary);border-color:transparent}
     reviews.forEach(function (r) {
       var item = document.createElement('div'); item.className = 'item';
       var top = document.createElement('div'); top.className = 'top';
-      var name = document.createElement('span'); name.className = 'name'; name.textContent = r.name || t('anon');
+      var name = document.createElement('span'); name.className = 'name'; name.setAttribute('dir','auto'); name.textContent = r.name || t('anon');
       var stars = document.createElement('span'); stars.className = 'stars'; stars.textContent = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
       var tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = t('svc')[r.service] || r.service;
       var pill = document.createElement('span'); pill.className = 'pill ' + r.status; pill.textContent = t(r.status);
       var meta = document.createElement('span'); meta.className = 'meta'; meta.textContent = fmt(r.createdAt);
       top.appendChild(name); top.appendChild(stars); top.appendChild(tag); top.appendChild(pill); top.appendChild(meta);
-      var c = document.createElement('div'); c.className = 'comment' + (r.comment ? '' : ' none'); c.textContent = r.comment || t('nocomment');
+      var c = document.createElement('div'); c.className = 'comment' + (r.comment ? '' : ' none'); c.setAttribute('dir','auto'); c.textContent = r.comment || t('nocomment');
       var acts = document.createElement('div'); acts.className = 'actions';
       if (r.status === 'pending') {
         acts.appendChild(btn('ok', t('approve'), setStatus(r.id, 'approved', t('done_ok'))));

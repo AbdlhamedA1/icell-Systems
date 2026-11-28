@@ -231,6 +231,7 @@ document.addEventListener('DOMContentLoaded', () => {
             stars.innerHTML = starsHtml(review.rating);
             const text = document.createElement('p');
             text.className = 'testimonial-review';
+            text.setAttribute('dir', 'auto');
             text.textContent = review.comment || t('rv_no_comment');
             if (!review.comment) text.classList.add('text-muted', 'fst-italic');
             top.appendChild(stars);
@@ -239,6 +240,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const author = document.createElement('div');
             const name = document.createElement('div');
             name.className = 'testimonial-author-name';
+            name.setAttribute('dir', 'auto');
             name.textContent = review.name || t('rv_anonymous');
             const tag = document.createElement('div');
             tag.className = 'testimonial-service-tag';
