@@ -15,7 +15,7 @@ const MODERATION_STATUSES = ['approved', 'rejected'];
 module.exports = async (req, res) => {
     if (req.method !== 'PATCH' && req.method !== 'DELETE') return methodNotAllowed(res, ['PATCH', 'DELETE']);
 
-    const session = auth.currentSession(req);
+    const session = await auth.requireSession(req);
     if (!session) return sendJson(res, 401, { ok: false, error: 'unauthorized' });
     if (!sameOrigin(req)) return sendJson(res, 403, { ok: false, error: 'forbidden' });
 

@@ -8,14 +8,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 <style>
-:root{--bg:#f4f6fa;--card:#fff;--text:#1b2433;--muted:#6b7688;--border:#e2e7ef;--primary:#f59e0b;--primary-d:#d98600;--ok:#16a34a;--bad:#dc2626;--shadow:0 4px 18px rgba(20,30,60,.07)}
-[data-theme=dark]{--bg:#0f1520;--card:#182131;--text:#e8edf6;--muted:#97a3b8;--border:#263249;--shadow:0 4px 18px rgba(0,0,0,.35)}
+:root{--bg:#f8fafc;--card:#ffffff;--text:#334155;--heading:#0f172a;--muted:#64748b;--border:#e2e8f0;--primary:#10b981;--primary-d:#059669;--accent:#f59e0b;--soft:rgba(16,185,129,.12);--ok:#10b981;--bad:#dc2626;--shadow:0 10px 30px -5px rgba(0,0,0,.06),0 4px 6px -2px rgba(0,0,0,.03)}
+[data-theme=dark]{--bg:#0b1120;--card:#131c31;--text:#cbd5e1;--heading:#f8fafc;--muted:#94a3b8;--border:#23314d;--soft:rgba(16,185,129,.2);--shadow:0 10px 30px -5px rgba(0,0,0,.45)}
 *{box-sizing:border-box}
 body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
 button{font-family:inherit;cursor:pointer}
 .hidden{display:none!important}
 .bar{display:flex;align-items:center;gap:10px;padding:14px 20px;background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5}
-.bar h1{font-size:1.1rem;margin:0;flex:1}
+.bar h1{font-size:1.1rem;margin:0;flex:1;color:var(--heading)}
 .iconbtn{border:1px solid var(--border);background:transparent;color:var(--text);border-radius:10px;padding:8px 12px;font-size:.9rem}
 .wrap{max-width:980px;margin:0 auto;padding:20px 16px 60px}
 .login{max-width:380px;margin:12vh auto;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px;box-shadow:var(--shadow)}
@@ -24,37 +24,54 @@ button{font-family:inherit;cursor:pointer}
 label{display:block;font-weight:600;font-size:.85rem;margin:12px 0 5px}
 input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit}
 input:focus{outline:2px solid var(--primary);border-color:transparent}
-.primary{width:100%;margin-top:18px;padding:12px;border:0;border-radius:10px;background:var(--primary);color:#1a1200;font-weight:700;font-size:1rem}
+.primary{width:100%;margin-top:18px;padding:12px;border:0;border-radius:10px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-weight:700;font-size:1rem}
 .primary:hover{background:var(--primary-d)}
 .err{color:var(--bad);font-size:.88rem;margin-top:12px;min-height:1.2em}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .tab{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:8px 16px;font-weight:600}
-.tab.active{background:var(--primary);border-color:var(--primary);color:#1a1200}
+.tab.active{background:linear-gradient(135deg,#10b981,#059669);border-color:var(--primary);color:#fff}
 .tab .n{display:inline-block;min-width:22px;padding:0 6px;margin-inline-start:6px;border-radius:999px;background:rgba(0,0,0,.12);font-size:.8rem;text-align:center}
 .list{display:grid;gap:12px}
 .item{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
 .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.stars{color:var(--primary);letter-spacing:1px}
-.name{font-weight:700}
+.stars{color:var(--accent);letter-spacing:1px}
+.name{font-weight:700;color:var(--heading)}
 .meta{color:var(--muted);font-size:.82rem}
-.tag{font-size:.78rem;padding:2px 10px;border-radius:999px;background:rgba(245,158,11,.15);color:var(--primary-d);font-weight:600}
-[data-theme=dark] .tag{color:var(--primary)}
+.tag{font-size:.78rem;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--primary-d);font-weight:600}
+[data-theme=dark] .tag{color:#34d399}
 .pill{font-size:.75rem;padding:2px 10px;border-radius:999px;font-weight:700}
 .pill.pending{background:#fef3c7;color:#92400e}.pill.approved{background:#dcfce7;color:#166534}.pill.rejected{background:#fee2e2;color:#991b1b}
 .comment{margin:10px 0 12px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
 .comment.none{color:var(--muted);font-style:italic}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 .act{border:0;border-radius:10px;padding:9px 16px;font-weight:700;font-size:.9rem;color:#fff}
-.act.ok{background:var(--ok)}.act.rej{background:#6b7688}.act.del{background:var(--bad)}.act.undo{background:transparent;color:var(--text);border:1px solid var(--border)}
+.act.ok{background:var(--ok)}.act.rej{background:#64748b}.act.del{background:var(--bad)}.act.undo{background:transparent;color:var(--text);border:1px solid var(--border)}
 .act:disabled{opacity:.5;cursor:wait}
 .empty{text-align:center;color:var(--muted);padding:50px 0}
-.toast{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:#111827;color:#fff;padding:10px 18px;border-radius:10px;font-size:.9rem;opacity:0;transition:.25s;pointer-events:none}
+.toast{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:#0f172a;color:#fff;padding:10px 18px;border-radius:10px;font-size:.9rem;opacity:0;transition:.25s;pointer-events:none}
 .toast.show{opacity:1}
 .confirm{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:10;padding:16px}
 .confirm .box{background:var(--card);border-radius:16px;padding:22px;max-width:360px;width:100%}
 .confirm .row{display:flex;gap:8px;margin-top:16px}
 .confirm .row button{flex:1}
-@media(max-width:560px){.actions .act{flex:1}}
+.sections{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;border-bottom:1px solid var(--border);padding-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.stat .v{font-size:1.8rem;font-weight:800;color:var(--heading);line-height:1.2}
+.stat .l{color:var(--muted);font-size:.85rem}
+.stat .s{color:var(--primary-d);font-size:.8rem;font-weight:600;margin-top:2px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
+.panel h3{margin:0 0 14px;font-size:1rem;color:var(--heading)}
+.chart{display:flex;align-items:flex-end;gap:6px;height:150px}
+.chart .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0}
+.chart .bar2{width:100%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#34d399,#059669);min-height:2px}
+.chart .d{font-size:.65rem;color:var(--muted)}
+.chart .c{font-size:.7rem;color:var(--text);font-weight:600}
+.note{color:var(--muted);font-size:.8rem;margin-top:10px}
+.form{max-width:420px}
+.form .primary{width:auto;padding:11px 24px}
+.ok-msg{color:var(--primary-d);font-size:.9rem;margin-top:12px;min-height:1.2em;font-weight:600}
+@media(max-width:560px){.actions .act{flex:1}.chart .col:nth-child(even) .d{visibility:hidden}.chart{gap:4px}}
 </style>
 </head>
 <body>
@@ -79,8 +96,34 @@ input:focus{outline:2px solid var(--primary);border-color:transparent}
     <button class="iconbtn" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i></button>
   </div>
   <div class="wrap">
-    <div class="tabs" id="tabs"></div>
-    <div class="list" id="list"></div>
+    <div class="sections" id="sections"></div>
+    <div id="secReviews">
+      <div class="tabs" id="tabs"></div>
+      <div class="list" id="list"></div>
+    </div>
+    <div id="secVisits" class="hidden">
+      <div class="cards" id="statCards"></div>
+      <div class="panel"><h3 data-t="chart_title">آخر ١٤ يوم</h3><div class="chart" id="chart"></div><div class="note" data-t="visits_note">الزيارات تُحسب بدون أي بيانات شخصية. الزائر الواحد يُحسب مرة كل يوم من نفس المتصفح.</div></div>
+      <div class="panel"><h3 data-t="pages_title">الصفحات</h3><div id="pagesBox"></div></div>
+    </div>
+    <div id="secAccount" class="hidden">
+      <div class="panel form">
+        <h3 data-t="acc_title">تغيير بيانات الدخول</h3>
+        <form id="accForm" autocomplete="off">
+          <label for="accCur" data-t="acc_cur">كلمة المرور الحالية</label>
+          <input id="accCur" type="password" autocomplete="current-password" required />
+          <label for="accUser" data-t="acc_user">اسم المستخدم الجديد</label>
+          <input id="accUser" autocomplete="username" required minlength="3" maxlength="40" />
+          <label for="accNew" data-t="acc_new">كلمة المرور الجديدة (١٠ أحرف على الأقل)</label>
+          <input id="accNew" type="password" autocomplete="new-password" required minlength="10" />
+          <label for="accNew2" data-t="acc_new2">تأكيد كلمة المرور الجديدة</label>
+          <input id="accNew2" type="password" autocomplete="new-password" required minlength="10" />
+          <button class="primary" type="submit" data-t="acc_save">حفظ</button>
+          <div class="err" id="accErr"></div><div class="ok-msg" id="accOk"></div>
+        </form>
+        <div class="note" data-t="acc_note">بعد الحفظ يتم تسجيل خروج أي جلسة أخرى.</div>
+      </div>
+    </div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -90,6 +133,11 @@ input:focus{outline:2px solid var(--primary);border-color:transparent}
   'use strict';
   var TR = {
     ar: { login_title:'دخول الداشبورد', login_sub:'إدارة آراء العملاء', user:'اسم المستخدم', pass:'كلمة المرور', login_btn:'دخول',
+      sec_reviews:'الآراء', sec_visits:'الزيارات', sec_account:'الحساب',
+      chart_title:'آخر ١٤ يوم', pages_title:'الصفحات', visits_note:'الزيارات تُحسب بدون أي بيانات شخصية. الزائر الواحد يُحسب مرة كل يوم من نفس المتصفح.',
+      today:'اليوم', last7:'آخر ٧ أيام', total:'الإجمالي', views:'مشاهدة', visitors:'زائر', p_home:'الصفحة الرئيسية', p_reviews:'صفحة الآراء', no_visits:'لا توجد زيارات بعد',
+      acc_title:'تغيير بيانات الدخول', acc_cur:'كلمة المرور الحالية', acc_user:'اسم المستخدم الجديد', acc_new:'كلمة المرور الجديدة (١٠ أحرف على الأقل)', acc_new2:'تأكيد كلمة المرور الجديدة', acc_save:'حفظ', acc_note:'بعد الحفظ يتم تسجيل خروج أي جلسة أخرى.',
+      acc_mismatch:'كلمتا المرور غير متطابقتين', acc_wrong:'كلمة المرور الحالية غير صحيحة', acc_baduser:'اسم المستخدم: ٣ إلى ٤٠ حرف إنجليزي أو أرقام أو . _ - @', acc_weak:'كلمة المرور ضعيفة (١٠ أحرف على الأقل ولا تساوي اسم المستخدم)', acc_done:'تم حفظ بيانات الدخول الجديدة',
       title:'آراء العملاء', pending:'قيد المراجعة', approved:'منشورة', rejected:'مرفوضة',
       approve:'موافقة ونشر', reject:'رفض', del:'حذف نهائي', unpublish:'إلغاء النشر', restore:'إرجاع للمراجعة',
       empty:'لا توجد آراء هنا', anon:'بدون اسم', nocomment:'تقييم بالنجوم بدون تعليق',
@@ -98,6 +146,11 @@ input:focus{outline:2px solid var(--primary);border-color:transparent}
       confirm_del:'حذف هذا الرأي نهائياً؟ لا يمكن التراجع.', yes:'نعم، احذف', cancel:'إلغاء',
       svc:{installation:'تركيب محطات',maintenance:'صيانة محطات',consultation:'استشارات فنية',supply:'توريد معدات',training:'برنامج تدريبي',other:'أخرى'} },
     en: { login_title:'Dashboard login', login_sub:'Customer reviews management', user:'Username', pass:'Password', login_btn:'Sign in',
+      sec_reviews:'Reviews', sec_visits:'Visits', sec_account:'Account',
+      chart_title:'Last 14 days', pages_title:'Pages', visits_note:'Visits are counted without personal data. One visitor counts once per day per browser.',
+      today:'Today', last7:'Last 7 days', total:'All time', views:'views', visitors:'visitors', p_home:'Home page', p_reviews:'Reviews page', no_visits:'No visits yet',
+      acc_title:'Change login details', acc_cur:'Current password', acc_user:'New username', acc_new:'New password (at least 10 characters)', acc_new2:'Confirm new password', acc_save:'Save', acc_note:'Other signed-in sessions are signed out after saving.',
+      acc_mismatch:'The two passwords do not match', acc_wrong:'Current password is wrong', acc_baduser:'Username: 3 to 40 letters, digits or . _ - @', acc_weak:'Password too weak (at least 10 characters, not the same as the username)', acc_done:'New login details saved',
       title:'Customer Reviews', pending:'Pending', approved:'Published', rejected:'Rejected',
       approve:'Approve & publish', reject:'Reject', del:'Delete forever', unpublish:'Unpublish', restore:'Move back to pending',
       empty:'No reviews here', anon:'No name', nocomment:'Star rating, no written comment',
@@ -139,9 +192,73 @@ input:focus{outline:2px solid var(--primary);border-color:transparent}
       if (r.status === 401) { showLogin(); return; }
       if (r.status !== 200) { toast(t('fail')); return; }
       showApp();
-      reviews = r.data.reviews; counts = r.data.counts;
+      reviews = r.data.reviews; counts = r.data.counts; me = r.data.user || me;
+      renderSections();
       render();
     });
+  }
+
+  var section = 'reviews', me = '';
+  function showSection(name) {
+    section = name;
+    $('secReviews').classList.toggle('hidden', name !== 'reviews');
+    $('secVisits').classList.toggle('hidden', name !== 'visits');
+    $('secAccount').classList.toggle('hidden', name !== 'account');
+    renderSections();
+    if (name === 'visits') loadStats();
+    if (name === 'account') { $('accUser').value = me; $('accErr').textContent = ''; $('accOk').textContent = ''; }
+  }
+  function renderSections() {
+    var box = $('sections'); box.innerHTML = '';
+    [['reviews', 'sec_reviews'], ['visits', 'sec_visits'], ['account', 'sec_account']].forEach(function (x) {
+      var b = document.createElement('button');
+      b.className = 'tab' + (x[0] === section ? ' active' : '');
+      b.textContent = t(x[1]);
+      b.onclick = function () { showSection(x[0]); };
+      box.appendChild(b);
+    });
+  }
+  var stats = null;
+  function num(n) { return Number(n || 0).toLocaleString('en-US'); }
+  function loadStats() {
+    api('GET', '/api/admin/stats').then(function (r) {
+      if (r.status === 401) { showLogin(); return; }
+      if (r.status !== 200) { toast(t('fail')); return; }
+      stats = r.data.stats; renderStats();
+    });
+  }
+  function statCard(label, v, sub) {
+    var c = document.createElement('div'); c.className = 'stat';
+    var a = document.createElement('div'); a.className = 'v'; a.textContent = num(v);
+    var b = document.createElement('div'); b.className = 'l'; b.textContent = label;
+    c.appendChild(a); c.appendChild(b);
+    if (sub !== undefined) { var s2 = document.createElement('div'); s2.className = 's'; s2.textContent = num(sub) + ' ' + t('visitors'); c.appendChild(s2); }
+    return c;
+  }
+  function renderStats() {
+    if (!stats) return;
+    var cards = $('statCards'); cards.innerHTML = '';
+    cards.appendChild(statCard(t('today') + ' (' + t('views') + ')', stats.today.views, stats.today.visitors));
+    cards.appendChild(statCard(t('last7') + ' (' + t('views') + ')', stats.last7.views, stats.last7.visitors));
+    cards.appendChild(statCard(t('total') + ' (' + t('views') + ')', stats.total.views, stats.total.visitors));
+    var chart = $('chart'); chart.innerHTML = '';
+    var max = 1; stats.series.forEach(function (d) { if (d.views > max) max = d.views; });
+    stats.series.forEach(function (d) {
+      var col = document.createElement('div'); col.className = 'col';
+      var c = document.createElement('div'); c.className = 'c'; c.textContent = d.views ? num(d.views) : '';
+      var bar = document.createElement('div'); bar.className = 'bar2'; bar.style.height = Math.round((d.views / max) * 100) + '%';
+      var lab = document.createElement('div'); lab.className = 'd'; lab.textContent = d.day.slice(8) + '/' + d.day.slice(5, 7);
+      col.appendChild(c); col.appendChild(bar); col.appendChild(lab); chart.appendChild(col);
+    });
+    var pb = $('pagesBox'); pb.innerHTML = '';
+    var names = Object.keys(stats.pages || {});
+    if (!names.length) { pb.className = 'meta'; pb.textContent = t('no_visits'); }
+    else { pb.className = ''; names.forEach(function (k) {
+      var row = document.createElement('div'); row.style.cssText = 'display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border)';
+      var a = document.createElement('span'); a.textContent = t('p_' + k) || k;
+      var b = document.createElement('strong'); b.textContent = num(stats.pages[k]);
+      row.appendChild(a); row.appendChild(b); pb.appendChild(row);
+    }); }
   }
 
   function renderTabs() {
@@ -232,8 +349,23 @@ input:focus{outline:2px solid var(--primary);border-color:transparent}
     });
   });
   $('logoutBtn').onclick = function () { api('POST', '/api/admin/logout').then(showLogin); };
-  $('langBtn').onclick = function () { lang = lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('icell_admin_lang', lang); applyChrome(); if (!$('appView').classList.contains('hidden')) render(); };
+  $('langBtn').onclick = function () { lang = lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('icell_admin_lang', lang); applyChrome(); if (!$('appView').classList.contains('hidden')) { renderSections(); render(); renderStats(); } };
   $('themeBtn').onclick = function () { theme = theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('icell_theme', theme); applyChrome(); };
+
+  $('accForm').addEventListener('submit', function (ev) {
+    ev.preventDefault(); $('accErr').textContent = ''; $('accOk').textContent = '';
+    if ($('accNew').value !== $('accNew2').value) { $('accErr').textContent = t('acc_mismatch'); return; }
+    api('POST', '/api/admin/account', { currentPassword: $('accCur').value, newUser: $('accUser').value, newPassword: $('accNew').value }).then(function (r) {
+      if (r.status === 200) {
+        me = r.data.user; $('accCur').value = ''; $('accNew').value = ''; $('accNew2').value = ''; $('accOk').textContent = t('acc_done');
+      } else if (r.status === 403) $('accErr').textContent = t('acc_wrong');
+      else if (r.status === 400 && r.data.error === 'bad_user') $('accErr').textContent = t('acc_baduser');
+      else if (r.status === 400) $('accErr').textContent = t('acc_weak');
+      else if (r.status === 429) $('accErr').textContent = t('rate');
+      else if (r.status === 401) showLogin();
+      else $('accErr').textContent = t('fail');
+    });
+  });
 
   applyChrome();
   load();

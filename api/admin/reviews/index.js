@@ -11,7 +11,7 @@ const ALLOWED = ['pending', 'approved', 'rejected', 'all'];
 module.exports = async (req, res) => {
     if (req.method !== 'GET') return methodNotAllowed(res, ['GET']);
 
-    const session = auth.currentSession(req);
+    const session = await auth.requireSession(req);
     if (!session) return sendJson(res, 401, { ok: false, error: 'unauthorized' });
 
     try {

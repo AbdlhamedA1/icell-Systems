@@ -23,15 +23,14 @@ module.exports = async (req, res) => {
             return sendJson(res, 400, { ok: false, error: 'bad_request' });
         }
 
-        const userOk = auth.checkUser(body.user);
-        const passOk = auth.checkPassword(typeof body.password === 'string' ? body.password : '');
-        if (!userOk || !passOk) {
+        const check = await auth.verifyLogin(body.user, typeof body.password === 'string' ? body.password : '');
+        if (!check.ok) {
             await new Promise((resolve) => setTimeout(resolve, 250));
             return sendJson(res, 401, { ok: false, error: 'invalid_credentials' });
         }
 
-        const token = auth.createToken(String(body.user));
-        sendJson(res, 200, { ok: true, user: String(body.user) }, {
+        const token = auth.createToken(check.creds.user, auth.credentialFingerprint(check.creds));
+        sendJson(res, 200, { ok: true, user: check.creds.user }, {
             'Set-Cookie': auth.sessionCookie(token, auth.isSecureRequest(req))
         });
     } catch (err) {
