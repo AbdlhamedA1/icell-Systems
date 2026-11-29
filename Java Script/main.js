@@ -560,7 +560,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --------------------------------------------------------------------------
     // 2. Language Switcher Logic
     // --------------------------------------------------------------------------
-    let currentLang = localStorage.getItem('icell_lang') || 'en';
+    let currentLang = localStorage.getItem('icell_lang') || document.documentElement.getAttribute('data-lang-default') || 'en';
 
     function setLanguage(lang) {
         currentLang = lang;

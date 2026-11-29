@@ -3,8 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Customer reviews for iCell Systems, solar energy installation and maintenance in Egypt." />
-    <title>Customer Reviews | iCell Systems</title>
+    <title>Customer Reviews | iCell Systems Solar Installations in Egypt</title>
+    <meta name="description" content="Read customer reviews of iCell Systems solar installations, battery storage and maintenance work in Asyut and across Egypt, and leave your own review." />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://icell-systems-reviews.vercel.app/reviews" />
+    <link rel="alternate" hreflang="en" href="https://icell-systems-reviews.vercel.app/reviews" />
+    <link rel="alternate" hreflang="x-default" href="https://icell-systems-reviews.vercel.app/reviews" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="iCell Systems" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Customer Reviews | iCell Systems Solar Installations in Egypt" />
+    <meta property="og:description" content="Read customer reviews of iCell Systems solar installations, battery storage and maintenance work in Asyut and across Egypt, and leave your own review." />
+    <meta property="og:url" content="https://icell-systems-reviews.vercel.app/reviews" />
+    <meta property="og:image" content="https://icell-systems-reviews.vercel.app/IMG/og-icell.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Customer Reviews | iCell Systems Solar Installations in Egypt" />
+    <meta name="twitter:description" content="Read customer reviews of iCell Systems solar installations, battery storage and maintenance work in Asyut and across Egypt, and leave your own review." />
+    <meta name="twitter:image" content="https://icell-systems-reviews.vercel.app/IMG/og-icell.jpg" />
+
+    <meta name="theme-color" content="#10b981" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="./IMG/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./IMG/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./IMG/apple-touch-icon.png" />
+    <link rel="manifest" href="./site.webmanifest" />
 
     <script>
       (function () {
@@ -12,20 +37,54 @@
           var savedTheme = localStorage.getItem("icell_theme");
           var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
           document.documentElement.setAttribute("data-theme", savedTheme ? savedTheme : dark ? "dark" : "light");
-          var lang = localStorage.getItem("icell_lang") || "en";
+          var lang = localStorage.getItem("icell_lang") || document.documentElement.getAttribute("data-lang-default") || "en";
           document.documentElement.setAttribute("lang", lang);
           document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
         } catch (e) {}
       })();
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-    <link rel="stylesheet" href="./CSS/bootstrap.min.css" />
-    <link rel="stylesheet" href="./CSS/style.css" />
-    <link rel="stylesheet" href="./CSS/reviews.css" />
+        <!-- One self-hosted stylesheet: web fonts + Font Awesome + Bootstrap + site styles -->
+    <link rel="stylesheet" href="./CSS/app.min.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://icell-systems-reviews.vercel.app/reviews#webpage",
+      "url": "https://icell-systems-reviews.vercel.app/reviews",
+      "name": "Customer Reviews | iCell Systems Solar Installations in Egypt",
+      "description": "Read customer reviews of iCell Systems solar installations, battery storage and maintenance work in Asyut and across Egypt, and leave your own review.",
+      "isPartOf": {
+        "@id": "https://icell-systems-reviews.vercel.app/#website"
+      },
+      "about": {
+        "@id": "https://icell-systems-reviews.vercel.app/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://icell-systems-reviews.vercel.app/reviews#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://icell-systems-reviews.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Customer Reviews",
+          "item": "https://icell-systems-reviews.vercel.app/reviews"
+        }
+      ]
+    }
+  ]
+}
+    </script>
   </head>
   <body>
     <header class="main-nav sticky-top">
@@ -146,6 +205,6 @@
     </footer>
 
     <script src="./Java Script/visits.js" defer></script>
-    <script src="./Java Script/reviews.js"></script>
+    <script src="./Java Script/reviews.min.js" defer></script>
   </body>
 </html>

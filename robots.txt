@@ -1,0 +1,35 @@
+# iCell Systems - https://icell-systems-reviews.vercel.app
+User-agent: *
+Allow: /
+Disallow: /manage-7c41
+Disallow: /api/
+
+# AI answer engines are welcome: they are how new customers now find local businesses.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://icell-systems-reviews.vercel.app/sitemap.xml

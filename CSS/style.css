@@ -35,7 +35,7 @@
     --footer-text: #94a3b8;
     --lightbox-bg: #ffffff;
     --badge-bg: rgba(16, 185, 129, 0.12);
-    --badge-text: #059669;
+    --badge-text: #047857;
 
     /* Fonts */
     --font-heading: 'Outfit', sans-serif;
@@ -194,6 +194,11 @@ a {
 img {
     max-width: 100%;
     height: auto;
+}
+
+/* <picture> is a layout-transparent wrapper: the inner img keeps its old box */
+picture {
+    display: contents;
 }
 
 .max-w-700 {
@@ -433,6 +438,10 @@ nav.navbar {
     position: relative;
     min-height: calc(100vh - 100px);
     background-image: url("../IMG/banner-img.jpg");
+    background-image: image-set(
+        url("../IMG/banner-img.webp") type("image/webp"),
+        url("../IMG/banner-img.jpg") type("image/jpeg")
+    );
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -527,10 +536,12 @@ nav.navbar {
     flex-shrink: 0;
 }
 
-.hero-stat-card .stat-text h4 {
+.hero-stat-card .stat-text h4,
+.hero-stat-card .stat-text .stat-num {
     color: #ffffff;
     font-size: 1.5rem;
     font-weight: 800;
+    line-height: 1.25;
     margin-bottom: 2px;
 }
 
@@ -765,9 +776,9 @@ nav.navbar {
 }
 
 .project-filter-btn.active {
-    background: var(--primary);
+    background: #047857;
     color: #ffffff;
-    border-color: var(--primary);
+    border-color: #047857;
     box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35);
 }
 
@@ -1463,7 +1474,8 @@ nav.navbar {
         height: 42px;
         font-size: 1.1rem;
     }
-    .hero-stat-card .stat-text h4 {
+    .hero-stat-card .stat-text h4,
+    .hero-stat-card .stat-text .stat-num {
         font-size: 1.25rem;
     }
     .project-img-box {
@@ -1826,3 +1838,23 @@ nav.navbar {
     }
 }
 
+
+
+/* ==========================================================================
+   Accessibility + rendering fixes (SEO/perf pass, Nov 2026)
+   ========================================================================== */
+
+/* WCAG 2.1 AA contrast for the info badges */
+.badge.bg-info-subtle.text-info {
+    color: #0b5c66;
+}
+
+/* Skip layout + paint for far offscreen sections until they are near the viewport */
+#training,
+#testimonials,
+#feedback,
+#contact,
+.footer-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 800px;
+}

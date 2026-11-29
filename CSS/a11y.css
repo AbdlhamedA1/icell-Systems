@@ -1,0 +1,47 @@
+/* ==========================================================================
+   Contrast overrides to meet WCAG 2.1 AA (measured with Lighthouse/axe)
+   ========================================================================== */
+
+/* info badges: #0dcaf0 on white was 1.95:1 */
+.badge.bg-info-subtle.text-info,
+.text-info {
+    color: #0b5c66 !important;
+}
+
+/* decorative step numbers behind the project cards */
+.step-number {
+    color: #6b8078;
+}
+
+/* FAQ question text */
+.accordion-button {
+    color: #065f46;
+}
+
+.accordion-button:not(.collapsed) {
+    color: #064e3b;
+}
+
+/* Bootstrap muted grey was 4.48:1 on #f8fafc */
+.text-muted {
+    color: #5b6472 !important;
+}
+
+/* footer links and small print on the dark footer */
+.footer-section a:not(.btn) {
+    color: #9ec5fe;
+}
+
+.footer-bottom,
+.footer-bottom p {
+    color: #5b6472 !important;
+}
+
+.footer-bottom a {
+    color: #1e3a5f !important;
+}
+
+#faqAccordion .accordion-button,
+.faq-section .accordion-button {
+    color: #065f46 !important;
+}
