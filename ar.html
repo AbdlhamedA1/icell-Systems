@@ -737,551 +737,184 @@
           <p class="section-subtitle" data-i18n="proj_subtitle">استكشف صوراً حية لخطوات التنفيذ الميداني لمحطاتنا، تركيب الهياكل الحديدية المرتفعة، ومراحل الصيانة والغسيل الاحترافي.</p>
         </div>
 
-        <!-- Gallery Filter Controls -->
-        <div class="project-filters">
-          <button
-            type="button"
-            class="project-filter-btn active"
-            data-filter="all"
-          >
-            <i class="fa-solid fa-border-all"></i>
-            <span data-i18n="proj_filter_all">جميع الأعمال</span>
+        <!-- Installation journey slider: one photo at a time, shown whole -->
+        <div class="pslider" id="projectSlider" aria-roledescription="carousel" aria-label="معرض خطوات التركيب">
+          <div class="pslider-viewport" tabindex="0" aria-live="polite">
+            <div class="pslider-track">
+          <article class="pslide" role="group" aria-roledescription="slide"
+                   aria-label="1 / 10">
+            <div class="pslide-media">
+              <picture>
+                <source type="image/avif" srcset="./IMG/step-1.avif" />
+                <source type="image/webp" srcset="./IMG/step-1.webp" />
+                <img src="./IMG/step-1.jpeg" alt="الخطوة 1: تخطيط السطح وتركيب الشدات الخشبية للقواعد" width="900" height="700" decoding="async" />
+              </picture>
+              <span class="pslide-step"><i class="fa-solid fa-layer-group"></i> <span data-i18n="proj_step_prefix">الخطوة</span> 01</span>
+            </div>
+            <div class="pslide-body">
+              <h3 class="pslide-title" data-i18n="proj1_name">الخطوة 1: تخطيط السطح وتركيب الشدات الخشبية للقواعد</h3>
+              <p class="pslide-desc" data-desc-en="Initial on-site rooftop preparation, setting wooden formwork boundaries, and surveying foundation anchor spots for maximum structural load distribution." data-desc-ar="تجهيز السطح الميداني وتحديد أبعاد الشدات الخشبية لصب القواعد الخرسانية بما يضمن توزيع الأحمال بأمان تام.">تجهيز السطح الميداني وتحديد أبعاد الشدات الخشبية لصب القواعد الخرسانية بما يضمن توزيع الأحمال بأمان تام.</p>
+            </div>
+          </article>
+          <article class="pslide" role="group" aria-roledescription="slide"
+                   aria-label="2 / 10">
+            <div class="pslide-media">
+              <picture>
+                <source type="image/avif" srcset="./IMG/Step-2.avif" />
+                <source type="image/webp" srcset="./IMG/Step-2.webp" />
+                <img src="./IMG/Step-2.jpeg" alt="الخطوة 2: تثبيت ومحاذاة قوائم ومسامير التثبيت الهندسية" width="900" height="700" loading="lazy" decoding="async" />
+              </picture>
+              <span class="pslide-step"><i class="fa-solid fa-layer-group"></i> <span data-i18n="proj_step_prefix">الخطوة</span> 02</span>
+            </div>
+            <div class="pslide-body">
+              <h3 class="pslide-title" data-i18n="proj2_name">الخطوة 2: تثبيت ومحاذاة قوائم ومسامير التثبيت الهندسية</h3>
+              <p class="pslide-desc" data-desc-en="Accurate positioning and alignment of heavy-duty galvanized anchor brackets within the formwork frames prior to concrete pouring." data-desc-ar="تثبيت ومحاذاة القوائم المعدنية ومسامير التثبيت المجلفنة داخل القوالب الخشبية بدقة هندسية قبل مرحلة الصب.">تثبيت ومحاذاة القوائم المعدنية ومسامير التثبيت المجلفنة داخل القوالب الخشبية بدقة هندسية قبل مرحلة الصب.</p>
+            </div>
+          </article>
+          <article class="pslide" role="group" aria-roledescription="slide"
+                   aria-label="3 / 10">
+            <div class="pslide-media">
+              <picture>
+                <source type="image/avif" srcset="./IMG/step-3.avif" />
+                <source type="image/webp" srcset="./IMG/step-3.webp" />
+                <img src="./IMG/step-3.jpeg" alt="الخطوة 3: صب ومعالجة القواعد الخرسانية المسلحة" width="900" height="700" loading="lazy" decoding="async" />
+              </picture>
+              <span class="pslide-step"><i class="fa-solid fa-layer-group"></i> <span data-i18n="proj_step_prefix">الخطوة</span> 03</span>
+            </div>
+            <div class="pslide-body">
+              <h3 class="pslide-title" data-i18n="proj3_name">الخطوة 3: صب ومعالجة القواعد الخرسانية المسلحة</h3>
+              <p class="pslide-desc" data-desc-en="Pouring reinforced concrete into foundation forms around the anchor uprights to ensure heavy ballast stability without penetrating roof waterproofing." data-desc-ar="صب الخرسانة المسلحة داخل القوالب حول القوائم لضمان ثبات وأمان عالي ضد الرياح دون المساس بعزل السطح.">صب الخرسانة المسلحة داخل القوالب حول القوائم لضمان ثبات وأمان عالي ضد الرياح دون المساس بعزل السطح.</p>
+            </div>
+          </article>
+          <article class="pslide" role="group" aria-roledescription="slide"
+                   aria-label="4 / 10">
+            <div class="pslide-media">
+              <picture>
+                <source type="image/avif" srcset="./IMG/step-5.avif" />
+                <source type="image/webp" srcset="./IMG/step-5.webp" />
+                <img src="./IMG/step-5.jpeg" alt="الخطوة 5: تجميع الهيكل المرتفع وضبط زوايا الميل والدعامات" width="900" height="700" loading="lazy" decoding="async" />
+              </picture>
+              <span class="pslide-step"><i class="fa-solid fa-layer-group"></i> <span data-i18n="proj_step_prefix">الخطوة</span> 05</span>
+            </div>
+            <div class="pslide-body">
+              <h3 class="pslide-title" data-i18n="proj5_name">الخطوة 5: تجميع الهيكل المرتفع وضبط زوايا الميل والدعامات</h3>
+              <p class="pslide-desc" data-desc-en="Erecting elevated hot-dip galvanized steel uprights and diagonal cross-bracing calibrated to the optimal solar irradiance angle." data-desc-ar="تركيب وتجميع القوائم الفولاذية المرتفعة والدعامات القطرية المضادة للاهتزاز والمضبوطة على أفضل زاوية ميل شمسية.">تركيب وتجميع القوائم الفولاذية المرتفعة والدعامات القطرية المضادة للاهتزاز والمضبوطة على أفضل زاوية ميل شمسية.</p>
+            </div>
+          </article>
+          <article class="pslide" role="group" aria-roledescription="slide"
+                   aria-label="5 / 10">
+            <div class="pslide-media">
+              <picture>
+                <source type="image/avif" srcset="./IMG/step-6.avif" />
+                <source type="image/webp" srcset="./IMG/step-6.webp" />
+                <img src="./IMG/step-6.jpeg" alt="الخطوة 6: فحص ومعايرة الاستواء الدقيق بميزان الماء" width="900" height="700" loading="lazy" decoding="async" />
+              </picture>
+              <span class="pslide-step"><i class="fa-solid fa-layer-group"></i> <span data-i18n="proj_step_prefix">الخطوة</span> 06</span>
+            </div>
+            <div class="pslide-body">
+              <h3 class="pslide-title" data-i18n="proj6_name">الخطوة 6: فحص ومعايرة الاستواء الدقيق بميزان الماء</h3>
+              <p class="pslide-desc" data-desc-en="Multi-point spirit level inspection across every structural channel to guarantee complete horizontal plane uniformity prior to panel fastening." data-desc-ar="فحص هندسي متعدد النقاط باستخدام ميزان الماء لضمان استواء وتطابق مسار الشاسيهات بدقة تامة قبل تركيب الألواح.">فحص هندسي متعدد النقاط باستخدام ميزان الماء لضمان استواء وتطابق مسار الشاسيهات بدقة تامة قبل تركيب الألواح.</p>
+            </div>
+          </article>
+          <article class="pslide" role="group" aria-roledescription="slide"
+                   aria-label="6 / 10">
+            <div class="pslide-media">
+              <picture>
+                <source type="image/avif" srcset="./IMG/step-8.avif" />
+                <source type="image/webp" srcset="./IMG/step-8.webp" />
+                <img src="./IMG/step-8.jpeg" alt="الخطوة 8: بدء تثبيت وتأمين الألواح الشمسية على الهيكل" width="900" height="700" loading="lazy" decoding="async" />
+              </picture>
+              <span class="pslide-step"><i class="fa-solid fa-layer-group"></i> <span data-i18n="proj_step_prefix">الخطوة</span> 08</span>
+            </div>
+            <div class="pslide-body">
+              <h3 class="pslide-title" data-i18n="proj8_name">الخطوة 8: بدء تثبيت وتأمين الألواح الشمسية على الهيكل</h3>
+              <p class="pslide-desc" data-desc-en="Skilled technicians hoisting and fastening high-efficiency monocrystalline solar modules onto structural rails using anodized aluminum mid/end clamps." data-desc-ar="يقوم الفنيون المتخصصون برفع وتثبيت الألواح الشمسية الأحادية على القضبان بواسطة كلبسات الألمنيوم المقاومة للتآكل.">يقوم الفنيون المتخصصون برفع وتثبيت الألواح الشمسية الأحادية على القضبان بواسطة كلبسات الألمنيوم المقاومة للتآكل.</p>
+            </div>
+          </article>
+          <article class="pslide" role="group" aria-roledescription="slide"
+                   aria-label="7 / 10">
+            <div class="pslide-media">
+              <picture>
+                <source type="image/avif" srcset="./IMG/step-9.avif" />
+                <source type="image/webp" srcset="./IMG/step-9.webp" />
+                <img src="./IMG/step-9.jpeg" alt="الخطوة 9: اكتمال مصفوفة الألواح وتمديد مسارات الكابلات" width="900" height="700" loading="lazy" decoding="async" />
+              </picture>
+              <span class="pslide-step"><i class="fa-solid fa-layer-group"></i> <span data-i18n="proj_step_prefix">الخطوة</span> 09</span>
+            </div>
+            <div class="pslide-body">
+              <h3 class="pslide-title" data-i18n="proj9_name">الخطوة 9: اكتمال مصفوفة الألواح وتمديد مسارات الكابلات</h3>
+              <p class="pslide-desc" data-desc-en="Seamless array string integration with UV-resistant solar DC cabling, grounded frames, and dedicated conduits for optimal generation." data-desc-ar="اكتمال صفوف مصفوفة الألواح الشمسية وربط السلاسل بكابلات تيار مستمر (DC) مقاومة للشمس ومسارات معزولة ومحمية.">اكتمال صفوف مصفوفة الألواح الشمسية وربط السلاسل بكابلات تيار مستمر (DC) مقاومة للشمس ومسارات معزولة ومحمية.</p>
+            </div>
+          </article>
+          <article class="pslide" role="group" aria-roledescription="slide"
+                   aria-label="8 / 10">
+            <div class="pslide-media">
+              <picture>
+                <source type="image/avif" srcset="./IMG/step-10.avif" />
+                <source type="image/webp" srcset="./IMG/step-10.webp" />
+                <img src="./IMG/step-10.jpeg" alt="الخطوة 10: الفحص الهندسي النهائي، التشغيل وتسليم المشروع" width="900" height="700" loading="lazy" decoding="async" />
+              </picture>
+              <span class="pslide-step"><i class="fa-solid fa-layer-group"></i> <span data-i18n="proj_step_prefix">الخطوة</span> 10</span>
+            </div>
+            <div class="pslide-body">
+              <h3 class="pslide-title" data-i18n="proj10_name">الخطوة 10: الفحص الهندسي النهائي، التشغيل وتسليم المشروع</h3>
+              <p class="pslide-desc" data-desc-en="Lead engineer performing electrical commissioning, inverter synchronisation, thermal check, and successful project handover." data-desc-ar="إشراف هندسي ميداني وإجراء اختبارات الجهد وتشغيل المحولات وربط منظومة المراقبة الذكية وتسليم المحطة للعميل بأعلى معايير الجودة.">إشراف هندسي ميداني وإجراء اختبارات الجهد وتشغيل المحولات وربط منظومة المراقبة الذكية وتسليم المحطة للعميل بأعلى معايير الجودة.</p>
+            </div>
+          </article>
+          <article class="pslide" role="group" aria-roledescription="slide"
+                   aria-label="9 / 10">
+            <div class="pslide-media">
+              <picture>
+                <source type="image/avif" srcset="./IMG/not-clean-imge.avif" />
+                <source type="image/webp" srcset="./IMG/not-clean-imge.webp" />
+                <img src="./IMG/not-clean-imge.jpeg" alt="مرحلة الصيانة: تراكم الأتربة والغبار قبل التنظيف" width="900" height="700" loading="lazy" decoding="async" />
+              </picture>
+              <span class="pslide-step pslide-step-clean"><i class="fa-solid fa-hand-sparkles"></i> <span data-i18n="proj_step_clean_before">قبل التنظيف</span></span>
+            </div>
+            <div class="pslide-body">
+              <h3 class="pslide-title" data-i18n="proj_clean_before_name">مرحلة الصيانة: تراكم الأتربة والغبار قبل التنظيف</h3>
+              <p class="pslide-desc" data-desc-en="Heavy sand and dust accumulation on solar panel glass, which can reduce generation efficiency by up to 25% without regular professional maintenance." data-desc-ar="تراكم طبقات الغبار والرمال الصحراوية على سطح الألواح، مما يتسبب في حجب الإشعاع الشمسي وخفض إنتاجية الطاقة بنسبة تصل إلى 25%.">تراكم طبقات الغبار والرمال الصحراوية على سطح الألواح، مما يتسبب في حجب الإشعاع الشمسي وخفض إنتاجية الطاقة بنسبة تصل إلى 25%.</p>
+            </div>
+          </article>
+          <article class="pslide" role="group" aria-roledescription="slide"
+                   aria-label="10 / 10">
+            <div class="pslide-media">
+              <picture>
+                <source type="image/avif" srcset="./IMG/clean-imge.avif" />
+                <source type="image/webp" srcset="./IMG/clean-imge.webp" />
+                <img src="./IMG/clean-imge.jpeg" alt="مرحلة الصيانة: استعادة الكفاءة القصوى بعد الغسيل الاحترافي" width="900" height="700" loading="lazy" decoding="async" />
+              </picture>
+              <span class="pslide-step pslide-step-clean"><i class="fa-solid fa-hand-sparkles"></i> <span data-i18n="proj_step_clean_after">بعد التنظيف</span></span>
+            </div>
+            <div class="pslide-body">
+              <h3 class="pslide-title" data-i18n="proj_clean_after_name">مرحلة الصيانة: استعادة الكفاءة القصوى بعد الغسيل الاحترافي</h3>
+              <p class="pslide-desc" data-desc-en="Crystal-clean solar array washed using de-ionized purified water, immediately recovering 100% peak energy generation capacity." data-desc-ar="ألواح شمسية نقية ولامعة تماماً بعد غسيلها بمياه منزوعة الأيونات والأملاح، مما يعيد كفاءة توليد الكهرباء بنسبة 100% فوراً.">ألواح شمسية نقية ولامعة تماماً بعد غسيلها بمياه منزوعة الأيونات والأملاح، مما يعيد كفاءة توليد الكهرباء بنسبة 100% فوراً.</p>
+            </div>
+          </article>
+            </div>
+          </div>
+
+          <button type="button" class="pslider-arrow pslider-prev" aria-label="الصورة السابقة">
+            <i class="fa-solid fa-chevron-left"></i>
           </button>
-          <button
-            type="button"
-            class="project-filter-btn"
-            data-filter="steps"
-          >
-            <i class="fa-solid fa-list-check"></i>
-            <span data-i18n="proj_filter_steps">مراحل التركيب (1–10)</span>
+          <button type="button" class="pslider-arrow pslider-next" aria-label="الصورة التالية">
+            <i class="fa-solid fa-chevron-right"></i>
           </button>
-          <button
-            type="button"
-            class="project-filter-btn"
-            data-filter="cleaning"
-          >
-            <i class="fa-solid fa-hand-sparkles"></i>
-            <span data-i18n="proj_filter_cleaning">الغسيل والصيانة الدورية</span>
-          </button>
-        </div>
 
-        <!-- Gallery Grid -->
-        <div class="row g-4 project-gallery">
-          <!-- Step 1 -->
-          <div class="col-md-6 col-lg-4 project-item" data-category="steps">
-            <div class="project-card">
-              <div class="project-img-box">
-                <span class="project-step-badge">
-                  <i class="fa-solid fa-layer-group text-warning"></i>
-                  <span data-i18n="proj_step_prefix">الخطوة</span> 01
-                </span>
-                <picture>
-  <source type="image/avif" srcset="./IMG/step-1.avif" />
-  <source type="image/webp" srcset="./IMG/step-1.webp" />
-  <img src="./IMG/step-1.jpeg" alt="Step 1: Rooftop Survey & Wooden Formwork Setup" width="900" height="674" loading="lazy" decoding="async" class="img-fluid" />
-</picture>
-                <div class="project-overlay">
-                  <button
-                    class="btn-lightbox"
-                    data-img="./IMG/step-1.jpeg"
-                    data-title-en="Step 1: Rooftop Survey & Wooden Formwork Setup"
-                    data-desc-en="Initial on-site rooftop preparation, setting wooden formwork boundaries, and surveying foundation anchor spots for maximum structural load distribution."
-                    data-title-ar="الخطوة 1: تخطيط السطح وتركيب الشدات الخشبية للقواعد"
-                    data-desc-ar="تجهيز السطح الميداني وتحديد أبعاد الشدات الخشبية لصب القواعد الخرسانية بما يضمن توزيع الأحمال بأمان تام."
-                    data-title="Step 1: Rooftop Survey & Wooden Formwork Setup"
-                    data-desc="Initial on-site rooftop preparation, setting wooden formwork boundaries, and surveying foundation anchor spots for maximum structural load distribution."
-                  >
-                    <i class="fa-solid fa-up-right-and-down-left-from-center me-1"></i>
-                    <span data-i18n="proj_btn_view">عرض الصورة كاملة</span>
-                  </button>
-                </div>
-              </div>
-              <div class="project-info">
-                <div class="project-tags">
-                  <span class="badge bg-primary-subtle text-primary" data-i18n="proj_tag_civil_prep">تجهيز إنشائي</span>
-                  <span class="badge bg-secondary-subtle text-secondary" data-i18n="proj_tag_base_layout">تخطيط القواعد</span>
-                </div>
-                <h3 class="project-name" data-i18n="proj1_name">الخطوة 1: تخطيط السطح وتركيب الشدات الخشبية للقواعد</h3>
-                <p class="project-meta text-muted mb-0">
-                  <span data-i18n-html="proj1_meta1"><i class="fa-solid fa-ruler-combined text-warning me-1"></i> مسح موقع وتجهيز إنشائي</span>
-                  <span class="ms-3" data-i18n-html="proj1_meta2"><i class="fa-solid fa-layer-group text-primary me-1"></i> مرحلة التنفيذ 01</span>
-                </p>
-              </div>
+          <div class="pslider-footer">
+            <div class="pslider-dots">
+            <button type="button" class="pslider-dot is-active" data-goto="0" aria-label="اذهب للصورة 1"></button>
+            <button type="button" class="pslider-dot" data-goto="1" aria-label="اذهب للصورة 2"></button>
+            <button type="button" class="pslider-dot" data-goto="2" aria-label="اذهب للصورة 3"></button>
+            <button type="button" class="pslider-dot" data-goto="3" aria-label="اذهب للصورة 4"></button>
+            <button type="button" class="pslider-dot" data-goto="4" aria-label="اذهب للصورة 5"></button>
+            <button type="button" class="pslider-dot" data-goto="5" aria-label="اذهب للصورة 6"></button>
+            <button type="button" class="pslider-dot" data-goto="6" aria-label="اذهب للصورة 7"></button>
+            <button type="button" class="pslider-dot" data-goto="7" aria-label="اذهب للصورة 8"></button>
+            <button type="button" class="pslider-dot" data-goto="8" aria-label="اذهب للصورة 9"></button>
+            <button type="button" class="pslider-dot" data-goto="9" aria-label="اذهب للصورة 10"></button>
             </div>
-          </div>
-
-          <!-- Step 2 -->
-          <div class="col-md-6 col-lg-4 project-item" data-category="steps">
-            <div class="project-card">
-              <div class="project-img-box">
-                <span class="project-step-badge">
-                  <i class="fa-solid fa-layer-group text-warning"></i>
-                  <span data-i18n="proj_step_prefix">الخطوة</span> 02
-                </span>
-                <picture>
-  <source type="image/avif" srcset="./IMG/Step-2.avif" />
-  <source type="image/webp" srcset="./IMG/Step-2.webp" />
-  <img src="./IMG/Step-2.jpeg" alt="Step 2: Anchor Brackets & Studs Alignment" width="900" height="1335" loading="lazy" decoding="async" class="img-fluid" />
-</picture>
-                <div class="project-overlay">
-                  <button
-                    class="btn-lightbox"
-                    data-img="./IMG/Step-2.jpeg"
-                    data-title-en="Step 2: Anchor Brackets & Studs Alignment"
-                    data-desc-en="Accurate positioning and alignment of heavy-duty galvanized anchor brackets within the formwork frames prior to concrete pouring."
-                    data-title-ar="الخطوة 2: تثبيت ومحاذاة قوائم ومسامير التثبيت الهندسية"
-                    data-desc-ar="تثبيت ومحاذاة القوائم المعدنية ومسامير التثبيت المجلفنة داخل القوالب الخشبية بدقة هندسية قبل مرحلة الصب."
-                    data-title="Step 2: Anchor Brackets & Studs Alignment"
-                    data-desc="Accurate positioning and alignment of heavy-duty galvanized anchor brackets within the formwork frames prior to concrete pouring."
-                  >
-                    <i class="fa-solid fa-up-right-and-down-left-from-center me-1"></i>
-                    <span data-i18n="proj_btn_view">عرض الصورة كاملة</span>
-                  </button>
-                </div>
-              </div>
-              <div class="project-info">
-                <div class="project-tags">
-                  <span class="badge bg-primary-subtle text-primary" data-i18n="proj_tag_anchor_studs">قوائم التثبيت</span>
-                  <span class="badge bg-warning-subtle text-dark" data-i18n="proj_tag_precision_pos">ضبط دقيق</span>
-                </div>
-                <h3 class="project-name" data-i18n="proj2_name">الخطوة 2: تثبيت ومحاذاة قوائم ومسامير التثبيت الهندسية</h3>
-                <p class="project-meta text-muted mb-0">
-                  <span data-i18n-html="proj2_meta1"><i class="fa-solid fa-arrows-to-dot text-warning me-1"></i> محاذاة دقيقة للقوائم</span>
-                  <span class="ms-3" data-i18n-html="proj2_meta2"><i class="fa-solid fa-layer-group text-primary me-1"></i> مرحلة التنفيذ 02</span>
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Step 3 -->
-          <div class="col-md-6 col-lg-4 project-item" data-category="steps">
-            <div class="project-card">
-              <div class="project-img-box">
-                <span class="project-step-badge">
-                  <i class="fa-solid fa-layer-group text-warning"></i>
-                  <span data-i18n="proj_step_prefix">الخطوة</span> 03
-                </span>
-                <picture>
-  <source type="image/avif" srcset="./IMG/step-3.avif" />
-  <source type="image/webp" srcset="./IMG/step-3.webp" />
-  <img src="./IMG/step-3.jpeg" alt="Step 3: Concrete Foundation Pouring & Curing" width="900" height="607" loading="lazy" decoding="async" class="img-fluid" />
-</picture>
-                <div class="project-overlay">
-                  <button
-                    class="btn-lightbox"
-                    data-img="./IMG/step-3.jpeg"
-                    data-title-en="Step 3: Concrete Foundation Pouring & Curing"
-                    data-desc-en="Pouring reinforced concrete into foundation forms around the anchor uprights to ensure heavy ballast stability without penetrating roof waterproofing."
-                    data-title-ar="الخطوة 3: صب ومعالجة القواعد الخرسانية المسلحة"
-                    data-desc-ar="صب الخرسانة المسلحة داخل القوالب حول القوائم لضمان ثبات وأمان عالي ضد الرياح دون المساس بعزل السطح."
-                    data-title="Step 3: Concrete Foundation Pouring & Curing"
-                    data-desc="Pouring reinforced concrete into foundation forms around the anchor uprights to ensure heavy ballast stability without penetrating roof waterproofing."
-                  >
-                    <i class="fa-solid fa-up-right-and-down-left-from-center me-1"></i>
-                    <span data-i18n="proj_btn_view">عرض الصورة كاملة</span>
-                  </button>
-                </div>
-              </div>
-              <div class="project-info">
-                <div class="project-tags">
-                  <span class="badge bg-dark-subtle text-dark" data-i18n="proj_tag_concrete_ballast">قواعد خرسانية</span>
-                  <span class="badge bg-success-subtle text-success" data-i18n="proj_tag_zero_leaks">حماية العزل</span>
-                </div>
-                <h3 class="project-name" data-i18n="proj3_name">الخطوة 3: صب ومعالجة القواعد الخرسانية المسلحة</h3>
-                <p class="project-meta text-muted mb-0">
-                  <span data-i18n-html="proj3_meta1"><i class="fa-solid fa-cubes text-warning me-1"></i> خرسانة مسلحة لمقاومة الرياح</span>
-                  <span class="ms-3" data-i18n-html="proj3_meta2"><i class="fa-solid fa-layer-group text-primary me-1"></i> مرحلة التنفيذ 03</span>
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Step 4 -->
-          <div class="col-md-6 col-lg-4 project-item" data-category="steps">
-            <div class="project-card">
-              <div class="project-img-box">
-                <span class="project-step-badge">
-                  <i class="fa-solid fa-layer-group text-warning"></i>
-                  <span data-i18n="proj_step_prefix">الخطوة</span> 04
-                </span>
-                <picture>
-  <source type="image/avif" srcset="./IMG/step-4.avif" />
-  <source type="image/webp" srcset="./IMG/step-4.webp" />
-  <img src="./IMG/step-4.jpeg" alt="Step 4: Galvanized Base Rails & Module Delivery" width="899" height="1599" loading="lazy" decoding="async" class="img-fluid" />
-</picture>
-                <div class="project-overlay">
-                  <button
-                    class="btn-lightbox"
-                    data-img="./IMG/step-4.jpeg"
-                    data-title-en="Step 4: Galvanized Base Rails & Module Delivery"
-                    data-desc-en="Fastening galvanized longitudinal steel rails onto the cured concrete bases and staging Tier-1 solar modules on-site for immediate assembly."
-                    data-title-ar="الخطوة 4: تركيب القضبان الحاملة وتوريد الألواح للموقع"
-                    data-desc-ar="تثبيت القضبان والشاسيهات المعدنية المجلفنة على القواعد الخرسانية بعد جفافها وتوريد الألواح عالية الكفاءة إلى الموقع."
-                    data-title="Step 4: Galvanized Base Rails & Module Delivery"
-                    data-desc="Fastening galvanized longitudinal steel rails onto the cured concrete bases and staging Tier-1 solar modules on-site for immediate assembly."
-                  >
-                    <i class="fa-solid fa-up-right-and-down-left-from-center me-1"></i>
-                    <span data-i18n="proj_btn_view">عرض الصورة كاملة</span>
-                  </button>
-                </div>
-              </div>
-              <div class="project-info">
-                <div class="project-tags">
-                  <span class="badge bg-primary-subtle text-primary" data-i18n="proj_tag_base_rails">قضبان مجلفنة</span>
-                  <span class="badge bg-info-subtle text-info" data-i18n="proj_tag_tier1_logistics">توريد الألواح</span>
-                </div>
-                <h3 class="project-name" data-i18n="proj4_name">الخطوة 4: تركيب القضبان الحاملة وتوريد الألواح للموقع</h3>
-                <p class="project-meta text-muted mb-0">
-                  <span data-i18n-html="proj4_meta1"><i class="fa-solid fa-truck-ramp-box text-warning me-1"></i> تركيب القضبان والتوريد</span>
-                  <span class="ms-3" data-i18n-html="proj4_meta2"><i class="fa-solid fa-layer-group text-primary me-1"></i> مرحلة التنفيذ 04</span>
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Step 5 -->
-          <div class="col-md-6 col-lg-4 project-item" data-category="steps">
-            <div class="project-card">
-              <div class="project-img-box">
-                <span class="project-step-badge">
-                  <i class="fa-solid fa-layer-group text-warning"></i>
-                  <span data-i18n="proj_step_prefix">الخطوة</span> 05
-                </span>
-                <picture>
-  <source type="image/avif" srcset="./IMG/step-5.avif" />
-  <source type="image/webp" srcset="./IMG/step-5.webp" />
-  <img src="./IMG/step-5.jpeg" alt="Step 5: Elevated Structure & Tilt Bracing Assembly" width="900" height="607" loading="lazy" decoding="async" class="img-fluid" />
-</picture>
-                <div class="project-overlay">
-                  <button
-                    class="btn-lightbox"
-                    data-img="./IMG/step-5.jpeg"
-                    data-title-en="Step 5: Elevated Structure & Tilt Bracing Assembly"
-                    data-desc-en="Erecting elevated hot-dip galvanized steel uprights and diagonal cross-bracing calibrated to the optimal solar irradiance angle."
-                    data-title-ar="الخطوة 5: تجميع الهيكل المرتفع وضبط زوايا الميل والدعامات"
-                    data-desc-ar="تركيب وتجميع القوائم الفولاذية المرتفعة والدعامات القطرية المضادة للاهتزاز والمضبوطة على أفضل زاوية ميل شمسية."
-                    data-title="Step 5: Elevated Structure & Tilt Bracing Assembly"
-                    data-desc="Erecting elevated hot-dip galvanized steel uprights and diagonal cross-bracing calibrated to the optimal solar irradiance angle."
-                  >
-                    <i class="fa-solid fa-up-right-and-down-left-from-center me-1"></i>
-                    <span data-i18n="proj_btn_view">عرض الصورة كاملة</span>
-                  </button>
-                </div>
-              </div>
-              <div class="project-info">
-                <div class="project-tags">
-                  <span class="badge bg-primary-subtle text-primary" data-i18n="proj_tag_elevated_steel">هيكل مرتفع</span>
-                  <span class="badge bg-warning-subtle text-dark" data-i18n="proj_tag_tilt">زاوية ميل مدروسة</span>
-                </div>
-                <h3 class="project-name" data-i18n="proj5_name">الخطوة 5: تجميع الهيكل المرتفع وضبط زوايا الميل والدعامات</h3>
-                <p class="project-meta text-muted mb-0">
-                  <span data-i18n-html="proj5_meta1"><i class="fa-solid fa-shield-halved text-warning me-1"></i> دعامات مقاومة للرياح والاهتزاز</span>
-                  <span class="ms-3" data-i18n-html="proj5_meta2"><i class="fa-solid fa-layer-group text-primary me-1"></i> مرحلة التنفيذ 05</span>
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Step 6 -->
-          <div class="col-md-6 col-lg-4 project-item" data-category="steps">
-            <div class="project-card">
-              <div class="project-img-box">
-                <span class="project-step-badge">
-                  <i class="fa-solid fa-layer-group text-warning"></i>
-                  <span data-i18n="proj_step_prefix">الخطوة</span> 06
-                </span>
-                <picture>
-  <source type="image/avif" srcset="./IMG/step-6.avif" />
-  <source type="image/webp" srcset="./IMG/step-6.webp" />
-  <img src="./IMG/step-6.jpeg" alt="Step 6: Precision Spirit Level Calibration" width="900" height="1335" loading="lazy" decoding="async" class="img-fluid" />
-</picture>
-                <div class="project-overlay">
-                  <button
-                    class="btn-lightbox"
-                    data-img="./IMG/step-6.jpeg"
-                    data-title-en="Step 6: Precision Spirit Level Calibration"
-                    data-desc-en="Multi-point spirit level inspection across every structural channel to guarantee complete horizontal plane uniformity prior to panel fastening."
-                    data-title-ar="الخطوة 6: فحص ومعايرة الاستواء الدقيق بميزان الماء"
-                    data-desc-ar="فحص هندسي متعدد النقاط باستخدام ميزان الماء لضمان استواء وتطابق مسار الشاسيهات بدقة تامة قبل تركيب الألواح."
-                    data-title="Step 6: Precision Spirit Level Calibration"
-                    data-desc="Multi-point spirit level inspection across every structural channel to guarantee complete horizontal plane uniformity prior to panel fastening."
-                  >
-                    <i class="fa-solid fa-up-right-and-down-left-from-center me-1"></i>
-                    <span data-i18n="proj_btn_view">عرض الصورة كاملة</span>
-                  </button>
-                </div>
-              </div>
-              <div class="project-info">
-                <div class="project-tags">
-                  <span class="badge bg-danger-subtle text-danger" data-i18n="proj_tag_spirit_level">ميزان ماء هندسي</span>
-                  <span class="badge bg-success-subtle text-success" data-i18n="proj_tag_zero_deviation">دقة تامة</span>
-                </div>
-                <h3 class="project-name" data-i18n="proj6_name">الخطوة 6: فحص ومعايرة الاستواء الدقيق بميزان الماء</h3>
-                <p class="project-meta text-muted mb-0">
-                  <span data-i18n-html="proj6_meta1"><i class="fa-solid fa-gauge-high text-warning me-1"></i> ضبط استواء هندسي دقيق</span>
-                  <span class="ms-3" data-i18n-html="proj6_meta2"><i class="fa-solid fa-layer-group text-primary me-1"></i> مرحلة التنفيذ 06</span>
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Step 7 -->
-          <div class="col-md-6 col-lg-4 project-item" data-category="steps">
-            <div class="project-card">
-              <div class="project-img-box">
-                <span class="project-step-badge">
-                  <i class="fa-solid fa-layer-group text-warning"></i>
-                  <span data-i18n="proj_step_prefix">الخطوة</span> 07
-                </span>
-                <picture>
-  <source type="image/avif" srcset="./IMG/step-7.avif" />
-  <source type="image/webp" srcset="./IMG/step-7.webp" />
-  <img src="./IMG/step-7.jpeg" alt="Step 7: Completed Mounting Structure Chassis" width="900" height="1335" loading="lazy" decoding="async" class="img-fluid" />
-</picture>
-                <div class="project-overlay">
-                  <button
-                    class="btn-lightbox"
-                    data-img="./IMG/step-7.jpeg"
-                    data-title-en="Step 7: Completed Mounting Structure Chassis"
-                    data-desc-en="Fully erected, rigid elevated steel structure ready for solar PV panel installation, meeting international seismic and high wind load standards."
-                    data-title-ar="الخطوة 7: اكتمال وجاهزية الهيكل المعدني الحامل بالكامل"
-                    data-desc-ar="اكتمال شاسيه الهيكل المعدني المرتفع بالكامل والتأكد من متانته وجاهزيته التامة لاستقبال وتثبيت الألواح الشمسية."
-                    data-title="Step 7: Completed Mounting Structure Chassis"
-                    data-desc="Fully erected, rigid elevated steel structure ready for solar PV panel installation, meeting international seismic and high wind load standards."
-                  >
-                    <i class="fa-solid fa-up-right-and-down-left-from-center me-1"></i>
-                    <span data-i18n="proj_btn_view">عرض الصورة كاملة</span>
-                  </button>
-                </div>
-              </div>
-              <div class="project-info">
-                <div class="project-tags">
-                  <span class="badge bg-primary-subtle text-primary" data-i18n="proj_tag_chassis_ready">اكتمال الهيكل</span>
-                  <span class="badge bg-secondary-subtle text-secondary" data-i18n="proj_tag_rigid_mount">تثبيت متين</span>
-                </div>
-                <h3 class="project-name" data-i18n="proj7_name">الخطوة 7: اكتمال وجاهزية الهيكل المعدني الحامل بالكامل</h3>
-                <p class="project-meta text-muted mb-0">
-                  <span data-i18n-html="proj7_meta1"><i class="fa-solid fa-check-double text-warning me-1"></i> شاسيه حديدي متين وجاهز 100%</span>
-                  <span class="ms-3" data-i18n-html="proj7_meta2"><i class="fa-solid fa-layer-group text-primary me-1"></i> مرحلة التنفيذ 07</span>
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Step 8 -->
-          <div class="col-md-6 col-lg-4 project-item" data-category="steps">
-            <div class="project-card">
-              <div class="project-img-box">
-                <span class="project-step-badge">
-                  <i class="fa-solid fa-layer-group text-warning"></i>
-                  <span data-i18n="proj_step_prefix">الخطوة</span> 08
-                </span>
-                <picture>
-  <source type="image/avif" srcset="./IMG/step-8.avif" />
-  <source type="image/webp" srcset="./IMG/step-8.webp" />
-  <img src="./IMG/step-8.jpeg" alt="Step 8: Solar PV Modules Installation & Clamping" width="900" height="607" loading="lazy" decoding="async" class="img-fluid" />
-</picture>
-                <div class="project-overlay">
-                  <button
-                    class="btn-lightbox"
-                    data-img="./IMG/step-8.jpeg"
-                    data-title-en="Step 8: Solar PV Modules Installation & Clamping"
-                    data-desc-en="Skilled technicians hoisting and fastening high-efficiency monocrystalline solar modules onto structural rails using anodized aluminum mid/end clamps."
-                    data-title-ar="الخطوة 8: بدء تثبيت وتأمين الألواح الشمسية على الهيكل"
-                    data-desc-ar="يقوم الفنيون المتخصصون برفع وتثبيت الألواح الشمسية الأحادية على القضبان بواسطة كلبسات الألمنيوم المقاومة للتآكل."
-                    data-title="Step 8: Solar PV Modules Installation & Clamping"
-                    data-desc="Skilled technicians hoisting and fastening high-efficiency monocrystalline solar modules onto structural rails using anodized aluminum mid/end clamps."
-                  >
-                    <i class="fa-solid fa-up-right-and-down-left-from-center me-1"></i>
-                    <span data-i18n="proj_btn_view">عرض الصورة كاملة</span>
-                  </button>
-                </div>
-              </div>
-              <div class="project-info">
-                <div class="project-tags">
-                  <span class="badge bg-success-subtle text-success" data-i18n="proj_tag_panel_mounting">تثبيت الألواح</span>
-                  <span class="badge bg-info-subtle text-info" data-i18n="proj_tag_anodized_clamps">كلبسات ألمنيوم</span>
-                </div>
-                <h3 class="project-name" data-i18n="proj8_name">الخطوة 8: بدء تثبيت وتأمين الألواح الشمسية على الهيكل</h3>
-                <p class="project-meta text-muted mb-0">
-                  <span data-i18n-html="proj8_meta1"><i class="fa-solid fa-solar-panel text-warning me-1"></i> ألواح أحادية Tier-1 عالية الكفاءة</span>
-                  <span class="ms-3" data-i18n-html="proj8_meta2"><i class="fa-solid fa-layer-group text-primary me-1"></i> مرحلة التنفيذ 08</span>
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Step 9 -->
-          <div class="col-md-6 col-lg-4 project-item" data-category="steps">
-            <div class="project-card">
-              <div class="project-img-box">
-                <span class="project-step-badge">
-                  <i class="fa-solid fa-layer-group text-warning"></i>
-                  <span data-i18n="proj_step_prefix">الخطوة</span> 09
-                </span>
-                <picture>
-  <source type="image/avif" srcset="./IMG/step-9.avif" />
-  <source type="image/webp" srcset="./IMG/step-9.webp" />
-  <img src="./IMG/step-9.jpeg" alt="Step 9: Complete Array Stringing & Cable Routing" width="900" height="607" loading="lazy" decoding="async" class="img-fluid" />
-</picture>
-                <div class="project-overlay">
-                  <button
-                    class="btn-lightbox"
-                    data-img="./IMG/step-9.jpeg"
-                    data-title-en="Step 9: Complete Array Stringing & Cable Routing"
-                    data-desc-en="Seamless array string integration with UV-resistant solar DC cabling, grounded frames, and dedicated conduits for optimal generation."
-                    data-title-ar="الخطوة 9: اكتمال مصفوفة الألواح وتمديد مسارات الكابلات"
-                    data-desc-ar="اكتمال صفوف مصفوفة الألواح الشمسية وربط السلاسل بكابلات تيار مستمر (DC) مقاومة للشمس ومسارات معزولة ومحمية."
-                    data-title="Step 9: Complete Array Stringing & Cable Routing"
-                    data-desc="Seamless array string integration with UV-resistant solar DC cabling, grounded frames, and dedicated conduits for optimal generation."
-                  >
-                    <i class="fa-solid fa-up-right-and-down-left-from-center me-1"></i>
-                    <span data-i18n="proj_btn_view">عرض الصورة كاملة</span>
-                  </button>
-                </div>
-              </div>
-              <div class="project-info">
-                <div class="project-tags">
-                  <span class="badge bg-primary-subtle text-primary" data-i18n="proj_tag_array_assembly">مصفوفة مكتملة</span>
-                  <span class="badge bg-warning-subtle text-dark" data-i18n="proj_tag_dc_wiring">تمديد كابلات DC</span>
-                </div>
-                <h3 class="project-name" data-i18n="proj9_name">الخطوة 9: اكتمال مصفوفة الألواح وتمديد مسارات الكابلات</h3>
-                <p class="project-meta text-muted mb-0">
-                  <span data-i18n-html="proj9_meta1"><i class="fa-solid fa-network-wired text-warning me-1"></i> مسارات كابلات ومواسير معزولة</span>
-                  <span class="ms-3" data-i18n-html="proj9_meta2"><i class="fa-solid fa-layer-group text-primary me-1"></i> مرحلة التنفيذ 09</span>
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Step 10 -->
-          <div class="col-md-6 col-lg-4 project-item" data-category="steps">
-            <div class="project-card">
-              <div class="project-img-box">
-                <span class="project-step-badge">
-                  <i class="fa-solid fa-layer-group text-warning"></i>
-                  <span data-i18n="proj_step_prefix">الخطوة</span> 10
-                </span>
-                <picture>
-  <source type="image/avif" srcset="./IMG/step-10.avif" />
-  <source type="image/webp" srcset="./IMG/step-10.webp" />
-  <img src="./IMG/step-10.jpeg" alt="Step 10: Final Engineering Inspection & Handover" width="900" height="1200" loading="lazy" decoding="async" class="img-fluid" />
-</picture>
-                <div class="project-overlay">
-                  <button
-                    class="btn-lightbox"
-                    data-img="./IMG/step-10.jpeg"
-                    data-title-en="Step 10: Final Engineering Inspection & Handover"
-                    data-desc-en="Lead engineer performing electrical commissioning, inverter synchronisation, thermal check, and successful project handover."
-                    data-title-ar="الخطوة 10: الفحص الهندسي النهائي، التشغيل وتسليم المشروع"
-                    data-desc-ar="إشراف هندسي ميداني وإجراء اختبارات الجهد وتشغيل المحولات وربط منظومة المراقبة الذكية وتسليم المحطة للعميل بأعلى معايير الجودة."
-                    data-title="Step 10: Final Engineering Inspection & Handover"
-                    data-desc="Lead engineer performing electrical commissioning, inverter synchronisation, thermal check, and successful project handover."
-                  >
-                    <i class="fa-solid fa-up-right-and-down-left-from-center me-1"></i>
-                    <span data-i18n="proj_btn_view">عرض الصورة كاملة</span>
-                  </button>
-                </div>
-              </div>
-              <div class="project-info">
-                <div class="project-tags">
-                  <span class="badge bg-success-subtle text-success" data-i18n="proj_tag_commissioning">تشغيل واختبار</span>
-                  <span class="badge bg-primary-subtle text-primary" data-i18n="proj_tag_certified_eng">اعتماد هندسي</span>
-                </div>
-                <h3 class="project-name" data-i18n="proj10_name">الخطوة 10: الفحص الهندسي النهائي، التشغيل وتسليم المشروع</h3>
-                <p class="project-meta text-muted mb-0">
-                  <span data-i18n-html="proj10_meta1"><i class="fa-solid fa-circle-check text-warning me-1"></i> تشغيل واعتماد هندسي رسمي</span>
-                  <span class="ms-3" data-i18n-html="proj10_meta2"><i class="fa-solid fa-layer-group text-primary me-1"></i> مرحلة التنفيذ 10</span>
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Cleaning Before -->
-          <div class="col-md-6 col-lg-4 project-item" data-category="cleaning">
-            <div class="project-card">
-              <div class="project-img-box">
-                <span class="project-step-badge badge-clean-before">
-                  <i class="fa-solid fa-triangle-exclamation"></i>
-                  <span data-i18n="proj_step_clean_before">Before Cleaning</span>
-                </span>
-                <picture>
-  <source type="image/avif" srcset="./IMG/not-clean-imge.avif" />
-  <source type="image/webp" srcset="./IMG/not-clean-imge.webp" />
-  <img src="./IMG/not-clean-imge.jpeg" alt="Maintenance Phase: Dust & Soiling Before Cleaning" width="900" height="675" loading="lazy" decoding="async" class="img-fluid" />
-</picture>
-                <div class="project-overlay">
-                  <button
-                    class="btn-lightbox"
-                    data-img="./IMG/not-clean-imge.jpeg"
-                    data-title-en="Maintenance Phase: Dust & Soiling Before Cleaning"
-                    data-desc-en="Heavy sand and dust accumulation on solar panel glass, which can reduce generation efficiency by up to 25% without regular professional maintenance."
-                    data-title-ar="مرحلة الصيانة: تراكم الأتربة والغبار قبل التنظيف"
-                    data-desc-ar="تراكم طبقات الغبار والرمال الصحراوية على سطح الألواح، مما يتسبب في حجب الإشعاع الشمسي وخفض إنتاجية الطاقة بنسبة تصل إلى 25%."
-                    data-title="Maintenance Phase: Dust & Soiling Before Cleaning"
-                    data-desc="Heavy sand and dust accumulation on solar panel glass, which can reduce generation efficiency by up to 25% without regular professional maintenance."
-                  >
-                    <i class="fa-solid fa-up-right-and-down-left-from-center me-1"></i>
-                    <span data-i18n="proj_btn_view">عرض الصورة كاملة</span>
-                  </button>
-                </div>
-              </div>
-              <div class="project-info">
-                <div class="project-tags">
-                  <span class="badge bg-danger-subtle text-danger" data-i18n="proj_tag_before_wash">قبل الغسيل</span>
-                  <span class="badge bg-warning-subtle text-dark" data-i18n="proj_tag_dust_soiling">تراكم الأتربة</span>
-                </div>
-                <h3 class="project-name" data-i18n="proj_clean_before_name">مرحلة الصيانة: تراكم الأتربة والغبار قبل التنظيف</h3>
-                <p class="project-meta text-muted mb-0">
-                  <span data-i18n-html="proj_clean_before_meta1"><i class="fa-solid fa-triangle-exclamation text-warning me-1"></i> تراجع الإنتاجية حتى 25%</span>
-                  <span class="ms-3" data-i18n-html="proj_clean_before_meta2"><i class="fa-solid fa-hand-sparkles text-danger me-1"></i> ألواح متربة</span>
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Cleaning After -->
-          <div class="col-md-6 col-lg-4 project-item" data-category="cleaning">
-            <div class="project-card">
-              <div class="project-img-box">
-                <span class="project-step-badge badge-clean-after">
-                  <i class="fa-solid fa-circle-check"></i>
-                  <span data-i18n="proj_step_clean_after">After Cleaning</span>
-                </span>
-                <picture>
-  <source type="image/avif" srcset="./IMG/clean-imge.avif" />
-  <source type="image/webp" srcset="./IMG/clean-imge.webp" />
-  <img src="./IMG/clean-imge.jpeg" alt="Maintenance Phase: Restored Peak Output After Cleaning" width="900" height="675" loading="lazy" decoding="async" class="img-fluid" />
-</picture>
-                <div class="project-overlay">
-                  <button
-                    class="btn-lightbox"
-                    data-img="./IMG/clean-imge.jpeg"
-                    data-title-en="Maintenance Phase: Restored Peak Output After Cleaning"
-                    data-desc-en="Crystal-clean solar array washed using de-ionized purified water, immediately recovering 100% peak energy generation capacity."
-                    data-title-ar="مرحلة الصيانة: استعادة الكفاءة القصوى بعد الغسيل الاحترافي"
-                    data-desc-ar="ألواح شمسية نقية ولامعة تماماً بعد غسيلها بمياه منزوعة الأيونات والأملاح، مما يعيد كفاءة توليد الكهرباء بنسبة 100% فوراً."
-                    data-title="Maintenance Phase: Restored Peak Output After Cleaning"
-                    data-desc="Crystal-clean solar array washed using de-ionized purified water, immediately recovering 100% peak energy generation capacity."
-                  >
-                    <i class="fa-solid fa-up-right-and-down-left-from-center me-1"></i>
-                    <span data-i18n="proj_btn_view">عرض الصورة كاملة</span>
-                  </button>
-                </div>
-              </div>
-              <div class="project-info">
-                <div class="project-tags">
-                  <span class="badge bg-success-subtle text-success" data-i18n="proj_tag_after_wash">بعد الغسيل</span>
-                  <span class="badge bg-info-subtle text-info" data-i18n="proj_tag_deionized_clean">مياه منزوعة الأملاح</span>
-                  <span class="badge bg-primary-subtle text-primary" data-i18n="proj_tag_peak_out">كفاءة قصوى 100%</span>
-                </div>
-                <h3 class="project-name" data-i18n="proj_clean_after_name">مرحلة الصيانة: استعادة الكفاءة القصوى بعد الغسيل الاحترافي</h3>
-                <p class="project-meta text-muted mb-0">
-                  <span data-i18n-html="proj_clean_after_meta1"><i class="fa-solid fa-bolt text-warning me-1"></i> استعادة 100% من الإنتاجية</span>
-                  <span class="ms-3" data-i18n-html="proj_clean_after_meta2"><i class="fa-solid fa-circle-check text-success me-1"></i> مياه نقية منزوعة الأملاح</span>
-                </p>
-              </div>
-            </div>
+            <div class="pslider-count" dir="ltr"><span class="pslider-cur">1</span> / 10</div>
           </div>
         </div>
 
@@ -2227,5 +1860,7 @@
     <script src="./Java Script/bootstrap.min.js"></script>
     <script src="./Java Script/visits.js" defer></script>
     <script src="./Java Script/main.min.js" defer></script>
+    <script src="./Java Script/slider.min.js" defer></script>
+    <script src="./Java Script/testimonials.min.js" defer></script>
   </body>
 </html>
