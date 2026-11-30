@@ -2141,3 +2141,22 @@ nav.navbar {
     color: #ffffff !important;
     box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
 }
+
+/* ==========================================================================
+   Mobile horizontal-overflow fix
+   Bootstrap's g-5 gutters (3rem) are wider than the container padding
+   (0.75rem), so every .row.g-5 hung 12px past the viewport and the whole
+   page could be dragged sideways - on RTL that shows as a white strip on
+   the left edge. Half of 1.5rem equals the container padding, so nothing
+   hangs out any more. The html guard stops any future stray element from
+   reintroducing a sideways page scroll.
+   ========================================================================== */
+html {
+    overflow-x: clip;
+}
+
+@media (max-width: 767.98px) {
+    .row.g-5 {
+        --bs-gutter-x: 1.5rem;
+    }
+}
