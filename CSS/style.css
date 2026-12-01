@@ -59,8 +59,8 @@
     --border-color: #23314d;
     --card-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.45);
     --hover-shadow: 0 20px 35px -5px rgba(16, 185, 129, 0.25), 0 8px 20px -3px rgba(0, 0, 0, 0.4);
-    --nav-bg: #0f172a;
-    --nav-border: #1e293b;
+    --nav-bg: #131c31;
+    --nav-border: #26334f;
     --nav-link-color: #e2e8f0;
     --footer-bg: #070d18;
     --footer-text: #94a3b8;
@@ -374,11 +374,35 @@ nav.navbar,
 .main-nav {
     background: var(--nav-bg);
     z-index: 1020;
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--nav-border);
 }
 
 nav.navbar {
     background-color: var(--nav-bg) !important;
+}
+
+/* The header markup carries Bootstrap's .navbar-light class, whose
+   .navbar-light .navbar-nav .nav-link rule (specificity 0,3,0) outranked the
+   themed .navbar-nav .nav-link rule below (0,2,0). Nav links therefore kept
+   Bootstrap's near-black rgba(0,0,0,.55) in both themes and disappeared
+   against the dark header. These selectors outrank Bootstrap's, so the theme
+   tokens always win. */
+nav.navbar .navbar-brand {
+    color: var(--text-heading);
+}
+
+nav.navbar .navbar-nav .nav-link {
+    color: var(--nav-link-color);
+}
+
+/* Lift the dark header off the dark page: same surface colour as the cards,
+   a slightly stronger hairline and a soft shadow. */
+[data-theme="dark"] .main-nav {
+    box-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.85) !important;
+}
+
+[data-theme="dark"] .top-bar {
+    background-color: var(--nav-bg);
 }
 
 .logo {
