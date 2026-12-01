@@ -57,3 +57,4 @@
 .faq-section .accordion-button {
     color: #065f46 !important;
 }
+[data-theme=dark] .text-muted{color:var(--text-muted)!important}[data-theme=dark] #faqAccordion .accordion-button,[data-theme=dark] .accordion-button,[data-theme=dark] .faq-section .accordion-button{color:var(--text-heading)!important}[data-theme=dark] #faqAccordion .accordion-button:not(.collapsed),[data-theme=dark] .accordion-button:not(.collapsed),[data-theme=dark] .faq-section .accordion-button:not(.collapsed){color:var(--primary)!important}[data-theme=dark] .footer-bottom,[data-theme=dark] .footer-bottom p{color:var(--footer-text)!important}[data-theme=dark] .footer-bottom a{color:#9ec5fe!important}[data-theme=dark] .form-control::placeholder,[data-theme=dark] .form-select::placeholder,[data-theme=dark] textarea::placeholder{color:var(--text-muted);opacity:1}[data-theme=dark] .quote-form-card .form-control::placeholder{opacity:1}.star-btn i{font-weight:900}

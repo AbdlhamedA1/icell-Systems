@@ -2184,3 +2184,56 @@ html {
         --bs-gutter-x: 1.5rem;
     }
 }
+
+/* ==========================================================================
+   Dark Mode - components whose colours were tuned for light backgrounds
+   The WCAG contrast pass in a11y.css is written for light surfaces and is
+   appended after this file, several rules with !important. These selectors
+   outrank them while the dark theme is active, so the same components stay
+   readable on dark cards, the FAQ list and the footer. No sizes or layout
+   change.
+   ========================================================================== */
+[data-theme="dark"] .text-muted {
+    color: var(--text-muted) !important;
+}
+
+[data-theme="dark"] .accordion-button,
+[data-theme="dark"] #faqAccordion .accordion-button,
+[data-theme="dark"] .faq-section .accordion-button {
+    color: var(--text-heading) !important;
+}
+
+[data-theme="dark"] .accordion-button:not(.collapsed),
+[data-theme="dark"] #faqAccordion .accordion-button:not(.collapsed),
+[data-theme="dark"] .faq-section .accordion-button:not(.collapsed) {
+    color: var(--primary) !important;
+}
+
+[data-theme="dark"] .footer-bottom,
+[data-theme="dark"] .footer-bottom p {
+    color: var(--footer-text) !important;
+}
+
+[data-theme="dark"] .footer-bottom a {
+    color: #9ec5fe !important;
+}
+
+/* Placeholders keep Bootstrap's light-mode grey (#6c757d), which is ~2.7:1 on
+   the dark input surface. */
+[data-theme="dark"] .form-control::placeholder,
+[data-theme="dark"] .form-select::placeholder,
+[data-theme="dark"] textarea::placeholder {
+    color: var(--text-muted);
+    opacity: 1;
+}
+
+[data-theme="dark"] .quote-form-card .form-control::placeholder {
+    opacity: 1;
+}
+
+/* The bundled Font Awesome face only ships weight 900, so the fa-regular (400)
+   outline stars on the reviews form rendered as blank space in both themes.
+   Weight 900 maps them to the solid star glyph that is in the subset. */
+.star-btn i {
+    font-weight: 900;
+}
