@@ -33,8 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
             footer_copy: 'iCell Systems. All Rights Reserved.',
             rv_val_error: 'Please choose the service type and give a star rating.',
             rv_sending: 'Sending...',
-            rv_sent_title: 'Thank you! Your review was received.',
-            rv_sent_desc: 'It will appear on this page after our team has reviewed it.',
+            rv_sent_title: 'Thank you',
             rv_err_generic: 'We could not send your review right now. Please try again in a moment.',
             rv_err_rate: 'Too many submissions. Please wait a little and try again.',
             rv_err_comment: 'Please remove extra links from your review.',
@@ -73,8 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
             footer_copy: 'iCell Systems. جميع الحقوق محفوظة.',
             rv_val_error: 'يرجى اختيار نوع الخدمة وتحديد التقييم بالنجوم.',
             rv_sending: 'جاري الإرسال...',
-            rv_sent_title: 'شكراً لك! تم استلام رأيك.',
-            rv_sent_desc: 'سيظهر في هذه الصفحة بعد أن يراجعه فريقنا.',
+            rv_sent_title: 'شكراً لك',
             rv_err_generic: 'تعذر إرسال رأيك الآن. حاول مرة أخرى بعد قليل.',
             rv_err_rate: 'محاولات كثيرة. يرجى الانتظار قليلاً ثم المحاولة مرة أخرى.',
             rv_err_comment: 'يرجى حذف الروابط الزائدة من رأيك.',
@@ -331,7 +329,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 })
             });
             if (res.status === 201) {
-                showAlert('success', t('rv_sent_title'), t('rv_sent_desc'));
+                showAlert('success', t('rv_sent_title'));
                 form.reset();
                 ratingInput.value = '';
                 paintStars(0);
