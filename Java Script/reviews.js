@@ -10,6 +10,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const T = {
         en: {
             back_home: 'Back to Home',
+            nav_home: 'Home',
+            nav_about: 'About',
+            nav_services: 'Services',
+            nav_projects: 'Real Projects',
+            nav_training: 'Training Programs',
+            nav_why_us: 'Why Choose Us',
+            nav_reviews: 'Reviews',
+            nav_faq: 'FAQ',
+            nav_contact: 'Contact',
+            nav_quote_btn: 'Get Free Quote',
             rv_badge: 'Customer Reviews',
             rv_title: 'What Our Clients Say',
             rv_subtitle: 'Genuine reviews from clients of iCell Systems. Every review is checked by our team before it is published.',
@@ -49,6 +59,16 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         ar: {
             back_home: 'العودة للرئيسية',
+            nav_home: 'الرئيسية',
+            nav_about: 'من نحن',
+            nav_services: 'خدماتنا',
+            nav_projects: 'مشاريعنا',
+            nav_training: 'الدورات التدريبية',
+            nav_why_us: 'لماذا تختارنا',
+            nav_reviews: 'آراء العملاء',
+            nav_faq: 'الأسئلة الشائعة',
+            nav_contact: 'تواصل معنا',
+            nav_quote_btn: 'طلب عرض سعر مجاني',
             rv_badge: 'آراء العملاء',
             rv_title: 'ماذا يقول عملاؤنا',
             rv_subtitle: 'آراء حقيقية من عملاء iCell Systems. يراجع فريقنا كل رأي قبل نشره.',
@@ -107,19 +127,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function applyTheme() {
         document.documentElement.setAttribute('data-theme', theme);
-        const icon = document.querySelector('#themeToggleBtn i');
-        if (icon) icon.className = theme === 'dark' ? 'fa-solid fa-sun text-warning' : 'fa-solid fa-moon';
+        document.querySelectorAll('#themeToggleBtn i, #themeToggleBtnMobile i').forEach((icon) => {
+            icon.className = theme === 'dark' ? 'fa-solid fa-sun text-warning' : 'fa-solid fa-moon';
+        });
     }
 
-    $('langToggleBtn').addEventListener('click', () => {
-        lang = lang === 'en' ? 'ar' : 'en';
-        localStorage.setItem('icell_lang', lang);
-        applyLanguage();
+    ['langToggleBtn', 'langToggleBtnMobile'].forEach((id) => {
+        const btn = $(id);
+        if (btn) btn.addEventListener('click', () => {
+            lang = lang === 'en' ? 'ar' : 'en';
+            localStorage.setItem('icell_lang', lang);
+            applyLanguage();
+        });
     });
-    $('themeToggleBtn').addEventListener('click', () => {
-        theme = theme === 'dark' ? 'light' : 'dark';
-        localStorage.setItem('icell_theme', theme);
-        applyTheme();
+    ['themeToggleBtn', 'themeToggleBtnMobile'].forEach((id) => {
+        const btn = $(id);
+        if (btn) btn.addEventListener('click', () => {
+            theme = theme === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('icell_theme', theme);
+            applyTheme();
+        });
     });
     $('currentYear').textContent = new Date().getFullYear();
 

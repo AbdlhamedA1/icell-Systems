@@ -88,22 +88,55 @@
   </head>
   <body>
     <header class="main-nav sticky-top">
-      <nav class="navbar navbar-light bg-white py-2 shadow-sm">
-        <div class="container-fluid px-lg-5 d-flex align-items-center gap-2">
+      <nav class="navbar navbar-expand-xl navbar-light bg-white py-2 shadow-sm">
+        <div class="container-fluid px-lg-5">
           <a class="navbar-brand d-flex align-items-center" href="./index.html">
-            <img src="./IMG/logo-2.jpeg" alt="iCell Systems Logo" class="logo" />
+            <picture>
+              <source type="image/webp" srcset="./IMG/logo-3.webp" />
+              <img src="./IMG/logo-3.png" alt="iCell Systems Logo" width="800" height="353" decoding="async" fetchpriority="high" class="logo" />
+            </picture>
           </a>
-          <div class="d-flex align-items-center gap-2 ms-auto">
-            <a href="./index.html" class="btn btn-primary-custom btn-sm px-3">
-              <i class="fa-solid fa-house me-2"></i><span data-i18n="back_home">Back to Home</span>
-            </a>
-            <button type="button" class="theme-toggle-btn" id="langToggleBtn" aria-label="Toggle Language" title="العربية / English">
+
+          <div class="d-flex align-items-center gap-2 d-xl-none ms-auto me-2">
+            <button type="button" class="theme-toggle-btn mobile-toggle-btn" id="langToggleBtnMobile" aria-label="Toggle Language" title="العربية / English">
               <i class="fa-solid fa-globe"></i>
               <span class="lang-label">العربية</span>
             </button>
-            <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Dark/Light Mode" title="Theme">
+            <button type="button" class="theme-toggle-btn mobile-toggle-btn" id="themeToggleBtnMobile" aria-label="Toggle Dark/Light Mode" title="Theme">
               <i class="fa-solid fa-moon"></i>
             </button>
+          </div>
+
+          <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+            <ul class="navbar-nav mx-auto align-items-lg-center">
+              <li class="nav-item"><a class="nav-link" href="./index.html" data-i18n="nav_home">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="./index.html#about" data-i18n="nav_about">About</a></li>
+              <li class="nav-item"><a class="nav-link" href="./index.html#services" data-i18n="nav_services">Services</a></li>
+              <li class="nav-item"><a class="nav-link" href="./index.html#projects" data-i18n="nav_projects">Real Projects</a></li>
+              <li class="nav-item"><a class="nav-link" href="./index.html#training" data-i18n="nav_training">Training Programs</a></li>
+              <li class="nav-item"><a class="nav-link" href="./index.html#why-us" data-i18n="nav_why_us">Why Choose Us</a></li>
+              <li class="nav-item"><a class="nav-link active" href="./reviews.html" data-i18n="nav_reviews">Reviews</a></li>
+              <li class="nav-item"><a class="nav-link" href="./index.html#faq" data-i18n="nav_faq">FAQ</a></li>
+              <li class="nav-item"><a class="nav-link" href="./index.html#contact" data-i18n="nav_contact">Contact</a></li>
+            </ul>
+
+            <div class="d-flex align-items-center gap-2 mt-3 mt-xl-0 ms-xl-3">
+              <button type="button" class="theme-toggle-btn d-none d-xl-inline-flex" id="langToggleBtn" aria-label="Toggle Language" title="العربية / English">
+                <i class="fa-solid fa-globe"></i>
+                <span class="lang-label" id="langBtnText">العربية</span>
+              </button>
+              <button type="button" class="theme-toggle-btn d-none d-xl-inline-flex" id="themeToggleBtn" aria-label="Toggle Dark/Light Mode" title="Theme">
+                <i class="fa-solid fa-moon" id="themeIcon"></i>
+              </button>
+              <a href="./index.html#contact" class="btn btn-primary-custom ms-xl-2">
+                <span data-i18n="nav_quote_btn">Get Free Quote</span>
+                <i class="fa-solid fa-arrow-right ms-2 nav-arrow-icon"></i>
+              </a>
+            </div>
           </div>
         </div>
       </nav>
@@ -205,6 +238,7 @@
     </footer>
 
     <script src="./Java Script/visits.js?v=e05c7dd0" defer></script>
-    <script src="./Java Script/reviews.min.js?v=ac7f0818" defer></script>
+    <script src="./Java Script/bootstrap.min.js?v=a08792f5"></script>
+    <script src="./Java Script/reviews.min.js?v=1f4a9c2b" defer></script>
   </body>
 </html>
