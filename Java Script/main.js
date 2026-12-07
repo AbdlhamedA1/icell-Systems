@@ -625,7 +625,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const trainingWaBtn = document.getElementById('trainingWaBtn');
         if (trainingWaBtn && translations[lang] && translations[lang].training_wa_msg) {
             const waMsg = translations[lang].training_wa_msg;
-            trainingWaBtn.href = `https://wa.me/201093970825?text=${encodeURIComponent(waMsg)}`;
+            trainingWaBtn.href = `https://wa.me/201011519526?text=${encodeURIComponent(waMsg)}`;
         }
 
         // Update Lightbox button titles/descriptions if opened
@@ -941,7 +941,7 @@ ${messageInput.value.trim() || 'No additional details provided'}
             }
 
             // Company WhatsApp number
-            const companyWhatsAppNumber = '201093970825';
+            const companyWhatsAppNumber = '201011519526';
             const whatsappURL = `https://wa.me/${companyWhatsAppNumber}?text=${encodeURIComponent(whatsappMessage)}`;
 
             // Open WhatsApp
@@ -1170,7 +1170,7 @@ ${comments}
             }
 
             // Existing Company WhatsApp Number
-            const companyWhatsAppNumber = '201093970825';
+            const companyWhatsAppNumber = '201011519526';
             const whatsappURL = `https://wa.me/${companyWhatsAppNumber}?text=${encodeURIComponent(whatsappMessage)}`;
 
             // Open WhatsApp in a new tab/app window
