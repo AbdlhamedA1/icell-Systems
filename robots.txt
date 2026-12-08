@@ -1,4 +1,4 @@
-# iCell Systems - https://icell-systems-reviews.vercel.app
+# iCell Systems - https://icell-systems.vercel.app
 User-agent: *
 Allow: /
 Disallow: /manage-7c41
@@ -32,4 +32,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://icell-systems-reviews.vercel.app/sitemap.xml
+Sitemap: https://icell-systems.vercel.app/sitemap.xml
